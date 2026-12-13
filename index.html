@@ -132,6 +132,32 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 .chatadm .cr{display:flex;flex-direction:column;min-width:0}
 #thrA{height:320px;overflow:auto;background:linear-gradient(#e9f7ff,#f5fafd);border-radius:14px;padding:8px 10px}
 @media(max-width:860px){.chatadm{grid-template-columns:1fr}.chatadm .cl{border-right:0;border-bottom:1px solid var(--line);padding:0 0 10px;max-height:200px}}
+.next.off{background:linear-gradient(135deg,#5b6b80,#7d8ca0)}
+.stat{display:inline-block;margin-top:12px;background:rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}
+.stat.bad{background:#ffe1e1;color:#a3262a}
+.card.msg.aus{border-color:#f6c4c4;background:#fff7f7}
+.les{margin-top:10px}.les .lh{display:flex;align-items:center;gap:14px}
+.les .lt{width:64px;height:52px;border-radius:14px;background:var(--cy2);display:grid;place-items:center;color:var(--bl);font-size:17px;flex:none}
+.les .k{flex:1;min-width:0}.les h3{margin:0}
+.les .kids{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.kc{background:#eef6fb;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}
+.kc.ab{background:#fff1c2;color:#6b5d00;text-decoration:line-through;text-decoration-color:rgba(107,93,0,.35)}
+.kc.tr{background:var(--cy2);color:var(--bl);border:1px dashed var(--cy)}
+.les .lf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.les.off{background:#fafbfc}.les.off .lt{background:#fde4e4;color:#a3262a}.les.off .kids{opacity:.5}
+.canbox{width:100%;background:#fff7f7;border:1px solid #f6c4c4;border-radius:14px;padding:12px}
+.nlb{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-top:16px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#e3f6ff,#fff);border-color:var(--cy3);flex-wrap:wrap}
+.nlb b{font-size:17px}.nlb:hover{border-color:var(--cy)}
+.btn svg{width:18px;height:18px;flex:none}
+.rd2{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.qr{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
+.qrb{flex:none;border:1px solid var(--cy3);background:var(--cy2);color:var(--bl);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.qrb:hover{background:var(--cy3)}
+.fdet{border-color:var(--cy3)}.fdet .fh{display:flex;gap:12px;align-items:center}
+.fl{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:4px}
+.thread.mini{background:linear-gradient(#e9f7ff,#f5fafd);border-radius:14px;padding:8px}.thread.mini .bub{max-width:90%}
+.fli{width:100%;text-align:left;background:none;border:0;font:inherit;cursor:pointer;border-radius:12px;gap:8px}
+.fli:hover{background:#f0f8fd}.fli.on{background:var(--cy2)}.chev{color:var(--mut);font-size:22px;font-weight:700;margin-left:4px}
 .rec{padding:22px 20px 20px}.rec h2{font-size:24px;margin:14px 0 4px}.rec p{font-size:16px;font-weight:700;opacity:.85}
 .recb{display:grid;gap:10px;margin-top:18px;position:relative}
 .recb .btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;font-size:16px}
@@ -288,7 +314,7 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 <script>
 {
 /* ---------- Grundlagen ---------- */
-const KEY='lc-demo-v9', PIN='2027', MODE=document.documentElement.dataset.mode||'eltern';
+const KEY='lc-demo-v11', PIN='2027', MODE=document.documentElement.dataset.mode||'eltern';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -316,7 +342,6 @@ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'};
 
 /* ---------- Beispieldaten ---------- */
-const FERIEN=[['2026-12-21','2027-01-06'],['2027-02-01','2027-02-02']];
 function seed(){
  const now=Date.now();
  return {
@@ -338,12 +363,12 @@ function seed(){
    {id:uid(),date:'2027-06-19',time:'14:00',title:'Abschlussfest',text:'Mit Vorführung der Kinder'}],
   families:[
    {id:'wagner',name:'Familie Wagner',parent:'Sabine Wagner',kids:[{n:'Lena',a:5,c:'kids'}],app:true},
-   {id:'schmidt',name:'Familie Schmidt',parent:'Julia Schmidt',kids:[{n:'Emma',a:6,c:'kids'}],app:true,reviewed:now-9*DAY},
-   {id:'becker',name:'Familie Becker',parent:'Tobias Becker',kids:[{n:'Noah',a:4,c:'kids'},{n:'Lea',a:8,c:'maths'}],app:true,reviewed:now-3*DAY},
-   {id:'nguyen',name:'Familie Nguyen',parent:'Linh Nguyen',kids:[{n:'Lina',a:8,c:'schul'}],app:true},
-   {id:'weber',name:'Familie Weber',parent:'Sarah Weber',kids:[{n:'Ben',a:3,c:'minis'}],app:true},
+   {id:'schmidt',seen:now-2*36e5,name:'Familie Schmidt',parent:'Julia Schmidt',kids:[{n:'Emma',a:6,c:'kids'}],app:true,reviewed:now-9*DAY},
+   {id:'becker',seen:now-3*DAY,name:'Familie Becker',parent:'Tobias Becker',kids:[{n:'Noah',a:4,c:'kids'},{n:'Lea',a:8,c:'maths'}],app:true,reviewed:now-3*DAY},
+   {id:'nguyen',seen:now-12*36e5,name:'Familie Nguyen',parent:'Linh Nguyen',kids:[{n:'Lina',a:8,c:'schul'}],app:true},
+   {id:'weber',seen:now-5*DAY,name:'Familie Weber',parent:'Sarah Weber',kids:[{n:'Ben',a:3,c:'minis'}],app:true},
    {id:'demir',name:'Familie Demir',parent:'Emre Demir',kids:[{n:'Elif',a:9,c:'schul'}],app:false},
-   {id:'krause',name:'Familie Krause',parent:'Nina Krause',kids:[{n:'Paul',a:12,c:'teens'}],app:true},
+   {id:'krause',seen:now-1*DAY,name:'Familie Krause',parent:'Nina Krause',kids:[{n:'Paul',a:12,c:'teens'}],app:true},
    {id:'hansen',name:'Familie Hansen',parent:'Ole Hansen',kids:[{n:'Frida',a:6,c:'maths'}],app:false}],
   trials:[
    {id:uid(),child:'Jonas',age:5,course:'kids',date:ymd(new Date(now-6*DAY)),parent:'Katrin Wolf',contact:'0170 555 0101',via:'google',status:'angemeldet',ts:now-9*DAY},
@@ -361,7 +386,11 @@ function seed(){
    {id:uid(),to:'alle',type:'info',text:'Tipp für zu Hause: 10 Minuten am Tag reichen. Spielen Sie die Lieder aus dem Kurs im Auto oder beim Frühstück ab.',ts:now-9*DAY},
    {id:uid(),to:'alle',type:'info',text:'Willkommen, Tom! Er unterrichtet ab sofort die Schulkinder und Teens. Tom hat lange in England gelebt und freut sich auf Ihre Kinder.',ts:now-12*DAY},
    {id:uid(),to:'alle',type:'info',text:'Danke für das schöne Herbstfest! Die Fotos hängen ab Montag im Centre.',ts:now-18*DAY}],
-  inbox:[],
+  inbox:(()=>{const nd=w=>{const t=new Date(now);t.setHours(0,0,0,0);for(let i=1;i<9;i++){const x=new Date(t.getTime()+i*DAY);if(x.getDay()===w)return ymd(x)}};
+   return [{id:uid(),fam:'schmidt',type:'krank',kid:'Emma',course:'kids',date:nd(2),reason:'krank',text:'Emma kommt am '+fd(parse(nd(2)))+' nicht · Krank',ts:now-6*36e5},
+    {id:uid(),fam:'becker',type:'abwesend',kid:'Lea',course:'maths',date:nd(4),reason:'termin',text:'Lea kommt am '+fd(parse(nd(4)))+' nicht · Anderer Termin · „Zahnarzt“',ts:now-30*36e5}]})(),
+  cancel:[],
+  ferien:[{id:uid(),from:'2026-12-21',to:'2027-01-06',title:'Weihnachtsferien'},{id:uid(),from:'2027-02-01',to:'2027-02-02',title:'Halbjahresferien'}],
   chat:[
    {id:uid(),fam:'wagner',from:'eltern',text:'Hallo Frau Gilberg, Lena singt seit Tagen das Regenbogen-Lied aus dem Kurs. Gibt es das irgendwo zum Nachhören?',ts:now-8*DAY,read:true},
    {id:uid(),fam:'wagner',from:'centre',text:'Hallo Frau Wagner, wie schön! 😊 Das Lied ist auf der Kurs-CD, Nummer 4. Ich gebe Lena nächste Woche den Link zum Nachhören mit.',ts:now-8*DAY+2*36e5,read:true},
@@ -373,7 +402,7 @@ function seed(){
   ver:1};
 }
 let D;
-function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.ver)D=seed();D.visits=D.visits||[];D.chat=D.chat||[]}
+function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.ver)D=seed();D.visits=D.visits||[];D.chat=D.chat||[];D.cancel=D.cancel||[];D.ferien=D.ferien||[]}
 let bc=null;try{bc=new BroadcastChannel('lc-demo')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}bc&&bc.postMessage('sync')}
 load();save();
@@ -384,7 +413,8 @@ const sess={get(){try{return JSON.parse(sessionStorage.getItem('lc-sess'))||{}}c
 /* ---------- Hilfen ---------- */
 const course=id=>D.courses.find(c=>c.id===id)||{name:'?',time:'',day:0};
 const fam=id=>D.families.find(f=>f.id===id);
-const inFerien=d=>{const s=ymd(d);return FERIEN.some(([a,b])=>s>=a&&s<=b)};
+const inFerien=d=>{const s=ymd(d);return D.ferien.some(x=>s>=x.from&&s<=x.to)};
+const ferTxt=x=>{const a=parse(x.from),b=parse(x.to);return x.from===x.to?fd(a):fd(a)+' bis '+fd(b)};
 function nextDates(c,n=3){const out=[];const now=new Date();const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  for(let i=0;i<90&&out.length<n;i++){const x=new Date(d.getTime()+i*DAY);if(x.getDay()!==c.day||inFerien(x))continue;
   const [h,m]=c.time.split(':').map(Number);const t=new Date(x);t.setHours(h,m);if(t>now)out.push(t)}return out}
@@ -403,6 +433,9 @@ function ics(title,start,mins,desc){
 }
 const base=()=>location.href.split('#')[0];
 const go=h=>{location.hash=h};
+const isCan=(cid,ds)=>D.cancel.find(x=>x.course===cid&&x.date===ds);
+const absOf=(fid,kid,ds)=>D.inbox.find(i=>i.fam===fid&&i.kid===kid&&i.date===ds&&!i.undone);
+const CR={lehrkraft:'Lehrkraft erkrankt',wetter:'Wetter / Glätte',sonst:'Organisatorische Gründe'};
 
 /* ---------- Ansichten: Start ---------- */
 function vWelcome(){
@@ -459,10 +492,14 @@ function pStart(f){
  const ms=D.msgs.filter(m=>forFam(m,f)).sort((a,b)=>b.ts-a.ts);
  const rev=ms.find(m=>m.type==='review'&&!(f.revDone||[]).includes(m.id));
  let x=`<div class="card next"><div class="mut small">Nächste Stunde · ${esc(c.name)}</div><div class="big">${nx?fd(nx)+' · '+c.time:'nach den Ferien'}</div><div class="mut small">${esc(kid.n)} · ${esc(c.room)} · ${esc(c.teacher)}</div>
-  <div class="row" style="margin-top:12px"><button class="btn ye sm" data-act="abs">${esc(kid.n)} kann nicht kommen</button>${nx?`<button class="btn sm" style="background:rgba(255,255,255,.18)" data-act="icsNext">In meinen Kalender</button>`:''}</div></div>`;
+  ${(()=>{const ds=nx?ymd(nx):'',cn=nx&&isCan(c.id,ds),ab=nx&&absOf(f.id,kid.n,ds);
+   if(cn)return `<div class="stat bad">✕ Fällt aus · ${esc(CR[cn.reason]||'')}</div><p class="small" style="margin:8px 0 0;color:#d4e7ff">Das Centre meldet sich wegen eines Nachholtermins.</p></div>`;
+   if(ab)return `<div class="stat">Abgemeldet · ${esc(GR[ab.reason]||'')}</div><div class="row" style="margin-top:12px"><button class="btn ye sm" data-act="undo:${ab.id}">${esc(kid.n)} ist doch dabei</button></div></div>`;
+   return `<div class="row" style="margin-top:12px"><button class="btn ye sm" data-act="abs">${esc(kid.n)} kann nicht kommen</button>${nx?`<button class="btn sm" style="background:rgba(255,255,255,.18)" data-act="icsNext">In meinen Kalender</button>`:''}</div></div>`})()}`;
+ if(nx&&isCan(c.id,ymd(nx)))x=x.replace('class="card next"','class="card next off"');
  if(rev)x+=`<div class="card rev" style="margin-top:12px"><h3>${esc(kid.n)} hat ihr Zeugnis!</h3><p class="small" style="margin:6px 0 12px">Hat es Ihnen bei uns gefallen? Erzählen Sie anderen Eltern davon. Das dauert eine Minute und hilft uns sehr.</p>
   <div class="row"><a class="btn sm" href="${esc(D.centre.review)}" target="_blank" rel="noopener" data-rev="${rev.id}">Bewertung bei Google schreiben</a><button class="btn gh sm" data-revno="${rev.id}">Später</button></div></div>`;
- x+=`<div class="sec">Infos vom Centre</div>`+(ms.filter(m=>m.type!=='review').map(m=>`<div class="card msg" data-nid="${m.id}"><div class="av"><img src="icon-192.png" alt=""></div><div><time>${ago(m.ts)}</time><p>${esc(m.text)}</p></div></div>`).join('')||'<div class="card empty">Noch keine Nachrichten</div>');
+ x+=`<div class="sec">Infos vom Centre</div>`+(ms.filter(m=>m.type!=='review').map(m=>`<div class="card msg${m.type==='ausfall'?' aus':''}" data-nid="${m.id}"><div class="av"><img src="icon-192.png" alt=""></div><div><time>${ago(m.ts)}</time><p>${esc(m.text)}</p></div></div>`).join('')||'<div class="card empty">Noch keine Nachrichten</div>');
  return x;
 }
 function pTermine(f){
@@ -470,10 +507,10 @@ function pTermine(f){
  const today=ymd(new Date());
  const ev=D.events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
  return `<div class="sec" style="margin-top:4px">${esc(kid.n)}s nächste Stunden</div>`+
-  nextDates(c,3).map((d,i)=>`<div class="card ev"><div class="d">${d.getDate()}<small>${MO[d.getMonth()]}</small></div><div class="k"><h3>${esc(c.name)}</h3><div class="mut small">${WT[d.getDay()]} ${c.time} · ${esc(c.room)} · ${esc(c.teacher)}</div></div><button class="btn lt sm" data-ics="l${i}">+ Kalender</button></div>`).join('')+
+  nextDates(c,3).map((d,i)=>`<div class="card ev"><div class="d">${d.getDate()}<small>${MO[d.getMonth()]}</small></div><div class="k"><h3>${esc(c.name)}</h3><div class="mut small">${WT[d.getDay()]} ${c.time} · ${esc(c.room)} · ${esc(c.teacher)}</div>${isCan(c.id,ymd(d))?'<span class="pill red" style="margin-top:4px">Fällt aus</span>':absOf(f.id,kid.n,ymd(d))?'<span class="pill ye" style="margin-top:4px">Abgemeldet</span>':''}</div><button class="btn lt sm" data-ics="l${i}">+ Kalender</button></div>`).join('')+
   `<div class="sec">Termine im Centre</div>`+
   (ev.map(e=>{const d=parse(e.date);return `<div class="card ev"><div class="d">${d.getDate()}<small>${MO[d.getMonth()]}</small></div><div class="k"><h3>${esc(e.title)}</h3><div class="mut small">${WT[d.getDay()]} ${esc(e.time)} · ${esc(e.text)}</div></div><button class="btn lt sm" data-ics="e${esc(e.id)}">+ Kalender</button></div>`}).join('')||'<div class="card empty">Keine Termine</div>')+
-  `<div class="card" style="margin-top:12px"><h3>Ferien</h3><p class="mut small" style="margin:4px 0 0">Keine Stunden vom 21.12. bis 06.01. und vom 01.02. bis 02.02.</p></div>`;
+  `<div class="card" style="margin-top:12px"><h3>Ferien</h3>${[...D.ferien].filter(x=>x.to>=today).sort((a,b)=>a.from.localeCompare(b.from)).map(x=>`<div class="li"><span class="k"><b>${esc(x.title)}</b><span class="mut small">${ferTxt(x)} · keine Stunden</span></span></div>`).join('')||'<p class="mut small" style="margin:4px 0 0">Keine Ferien eingetragen</p>'}</div>`;
 }
 const first=p=>(p||'').split(' ')[0];
 function invText(link){return `Hi! 😊 Über meinen Link kannst du eine kostenlose Probestunde Englisch im ${D.centre.name} buchen. Uns gefällt es dort richtig gut! ${link}`}
@@ -511,7 +548,7 @@ let ab={d:0,r:'krank'};
 function absSheet(f){
  const k=f.kids[0],c=course(k.c),ds=nextDates(c,3);
  return `<div class="sheet" data-close="1"><div class="in"><h2>${esc(k.n)} kann nicht kommen</h2>
- <label>Welche Stunde?</label><div class="slots">${ds.map((d,i)=>`<button type="button" class="slot ${i===ab.d?'on':''}" data-act="abs:d:${i}">${fd(d)}</button>`).join('')||'<span class="mut small">Gerade keine Stunden</span>'}</div>
+ <label>Welche Stunde?</label><div class="slots">${ds.map((d,i)=>`<button type="button" class="slot ${i===ab.d?'on':''}" data-act="abs:d:${i}">${fd(d)}${isCan(c.id,ymd(d))?' · fällt aus':''}</button>`).join('')||'<span class="mut small">Gerade keine Stunden</span>'}</div>
  <label>Grund</label><div class="slots">${Object.entries(GR).map(([key,l])=>`<button type="button" class="slot ${key===ab.r?'on':''}" data-act="abs:r:${key}">${l}</button>`).join('')}</div>
  <label for="abn">Nachricht an das Centre (optional)</label><textarea id="abn" rows="2" placeholder="z. B. Wir sind bis Sonntag verreist."></textarea>
  <button class="btn full" style="margin-top:14px" data-act="absSend" ${ds.length?'':'disabled'}>Abmelden</button>
@@ -582,7 +619,7 @@ function vBook(via){
 
 /* ---------- Centre-Leitung ---------- */
 function adminShell(tab,body){
- const n=newInbox()+D.chat.filter(m=>m.from==='eltern'&&!m.read).length,T=[['uebersicht','Übersicht',I.chart],['probestunden','Probestunden',I.child],['nachrichten','Nachrichten',I.chat],['termine','Termine',I.cal],['familien','Familien',I.users]];
+ const n=newInbox()+D.chat.filter(m=>m.from==='eltern'&&!m.read).length,T=[['uebersicht','Übersicht',I.chart],['woche','Diese Woche',I.cal],['probestunden','Probestunden',I.child],['nachrichten','Nachrichten',I.chat],['termine','Termine',I.cal],['familien','Familien',I.users]];
  return `<div class="adm"><nav class="side"><img src="logo.png" alt="Helen Doron English"><div class="who">${esc(D.centre.name)}</div>
  ${T.map(([k,l,i])=>`<a href="#/leitung/${k}" class="${k===tab?'on':''}">${i}<span>${l}</span>${k==='nachrichten'&&n?`<span class="badge">${n}</span>`:''}</a>`).join('')}
  <div class="foot"><button class="btn gh sm" data-act="reset">Demo zurücksetzen</button><button class="btn gh sm" data-act="logout">Abmelden</button></div></nav>
@@ -595,9 +632,13 @@ function aUebersicht(){
  const pct=v=>tm.length?v/tm.length*100:0;
  const act=[...D.trials.map(t=>({ts:t.ts,h:`<b>Probestunde: ${esc(t.child)}, ${t.age} J.</b><span class="mut small">${esc(course(t.course).name)} · ${esc(viaLabel(t.via))}</span>`})),
   ...D.inbox.map(i=>({ts:i.ts,h:`<b>${IBL(i.type)}: ${esc(fam(i.fam)?.name||'')}</b><span class="mut small">${esc(i.text)}</span>`})),
+  ...D.chat.filter(m=>m.from==='eltern').map(m=>({ts:m.ts,h:`<b>Chat: ${esc(fam(m.fam)?.name||'')}</b><span class="mut small">${esc(m.text)}</span>`})),
   ...D.msgs.map(m=>({ts:m.ts,h:`<b>Nachricht gesendet</b><span class="mut small">${esc(m.type==='review'?'Bewertungsbitte an alle Familien':m.text)}</span>`}))].sort((a,b)=>b.ts-a.ts).slice(0,7);
  const lastRev=D.msgs.filter(m=>m.type==='review').sort((a,b)=>b.ts-a.ts)[0];
+ const nl=D.courses.map(c=>({c,d:nextDates(c,1)[0]})).filter(x=>x.d).sort((a,b)=>a.d-b.d)[0];
+ const nlA=nl?D.families.flatMap(f=>f.kids.filter(k=>k.c===nl.c.id).map(k=>absOf(f.id,k.n,ymd(nl.d)))).filter(Boolean).length:0;
  return `<h1>Guten Tag, Kathrin</h1><p class="mut" style="margin:0">So läuft es in diesem Monat.</p>
+ ${nl?`<a class="card nlb" href="#/leitung/woche"><div><div class="small" style="font-weight:800;opacity:.8">Nächste Stunde</div><b>${fd(nl.d)} · ${nl.c.time} · ${esc(nl.c.name)}</b></div><span class="pill ${isCan(nl.c.id,ymd(nl.d))?'red':nlA?'ye':'ok'}">${isCan(nl.c.id,ymd(nl.d))?'Fällt aus':nlA?nlA+' abgemeldet':'alle da'}</span><span class="small" style="font-weight:800">Wochenplan →</span></a>`:''}
  <div class="kpis"><div class="kpi hi"><div class="n">${tm.length}</div><div class="s">Probestunden</div></div><div class="kpi"><div class="n">${anm}</div><div class="s">Anmeldungen</div></div><div class="kpi"><div class="n">${app}<span class="mut" style="font-size:18px"> / ${D.families.length}</span></div><div class="s">Familien in der App</div></div><div class="kpi"><div class="n">${tm.length-g-dr}</div><div class="s">über Empfehlungen</div></div></div>
  <div class="card"><b>Woher kommen die Probestunden?</b><div class="bar"><i style="width:${pct(g)}%;background:var(--cy)"></i><i style="width:${pct(e)}%;background:var(--ye)"></i><i style="width:${pct(dr)}%;background:var(--bl)"></i></div>
  <div class="leg"><span><b style="background:var(--cy)"></b>Google ${g}</span><span><b style="background:var(--ye)"></b>Empfehlung von Familien ${e}</span><span><b style="background:var(--bl)"></b>Direkt ${dr}</span></div></div>
@@ -613,9 +654,31 @@ function aProbe(){
   <span class="row">${t.status==='gebucht'?`<button class="btn lt sm" data-st="${t.id}|war da">War da</button>`:''}${t.status!=='angemeldet'&&t.status!=='abgesagt'?`<button class="btn sm" data-st="${t.id}|angemeldet">Angemeldet</button><button class="btn gh sm" data-st="${t.id}|abgesagt">Abgesagt</button>`:''}</span></div>`}).join('')||'<div class="empty">Noch keine Probestunden</div>'}</div></div>`;
 }
 const TPL={Ausfall:'Wegen Glatteis fallen heute alle Nachmittagskurse aus. Die Stunde wird nachgeholt.',Ferien:'Vom 21.12. bis 06.01. sind Weihnachtsferien. Wir sehen uns ab dem 07.01. wieder!',Erinnerung:'Erinnerung: Am Samstag ist Zeugnisübergabe um 10:00 Uhr. Großeltern sind herzlich willkommen!'};
+let canOpen=null,canR='lehrkraft';
+function aWoche(){
+ const t0=new Date();t0.setHours(0,0,0,0);
+ let h=`<h1>Diese Woche</h1><p class="mut" style="margin:0 0 6px">Alle Stunden der nächsten 7 Tage. Abmeldungen aus der App erscheinen automatisch bei der richtigen Stunde.</p>`;
+ for(let i=0;i<7;i++){const d=new Date(t0.getTime()+i*DAY),ds=ymd(d),cs=D.courses.filter(c=>c.day===d.getDay());if(!cs.length)continue;
+  h+=`<div class="sec">${i===0?'Heute · ':i===1?'Morgen · ':''}${fd(d)}</div>`;
+  if(inFerien(d)){h+=`<div class="card empty">Ferien, keine Stunden</div>`;continue}
+  cs.forEach(c=>{const key=c.id+'|'+ds,can=isCan(c.id,ds);
+   const kids=D.families.flatMap(f=>f.kids.filter(k=>k.c===c.id).map(k=>({f,k,a:absOf(f.id,k.n,ds)})));
+   const tr=D.trials.filter(t=>t.course===c.id&&t.date===ds&&t.status!=='abgesagt');
+   const nA=kids.filter(x=>x.a).length;
+   h+=`<div class="card les${can?' off':''}" data-nid="les-${key}-${nA}-${can?1:0}"><div class="lh"><div class="lt"><b>${c.time}</b></div><div class="k"><h3>${esc(c.name)}</h3><div class="mut small">${esc(c.room)} · ${esc(c.teacher)} · ${esc(c.age)}</div></div>
+    ${can?'<span class="pill red">Fällt aus</span>':`<span class="pill ${nA?'ye':'ok'}">${kids.length-nA} von ${kids.length} da</span>`}</div>
+    <div class="kids">${kids.map(x=>`<span class="kc ${x.a?'ab':''}" title="${esc(x.f.name)}">${esc(x.k.n)}${x.a?` · ${esc(GR[x.a.reason]||'abgemeldet')}`:''}</span>`).join('')}${tr.map(t=>`<span class="kc tr">Probestunde: ${esc(t.child)}</span>`).join('')}${!kids.length&&!tr.length?'<span class="mut small">Noch keine Kinder in diesem Kurs</span>':''}</div>
+    <div class="lf">${can?`<span class="small mut">Abgesagt: ${esc(CR[can.reason]||'')} · Familien wurden informiert</span><button class="btn gh sm" data-act="uncan:${key}">Findet doch statt</button>`
+     :canOpen===key?`<div class="canbox"><b class="small">Grund</b><div class="slots" style="margin:6px 0 10px">${Object.entries(CR).map(([k2,l])=>`<button type="button" class="slot ${k2===canR?'on':''}" data-act="canr:${k2}">${l}</button>`).join('')}</div>
+       <div class="row"><button class="btn sm" style="background:var(--red)" data-act="cando:${key}">Absagen und ${kids.length} Familien informieren</button><button class="btn gh sm" data-act="canx">Abbrechen</button></div></div>`
+     :`<button class="btn gh sm" data-act="cano:${key}">Stunde absagen</button>`}</div></div>`});
+ }
+ return h;
+}
 let aChat=null;
+const QR=['Danke für die Info, gute Besserung! 🌷','Danke, ist notiert.','Gerne! 😊','Ich melde mich gleich bei Ihnen.','Die Stunde kann gern nachgeholt werden. Passt Ihnen Donnerstag?'];
 function aNachrichten(){
- const ib=[...D.inbox].sort((a,b)=>b.ts-a.ts),ms=[...D.msgs].sort((a,b)=>b.ts-a.ts);
+ const ib=D.inbox.filter(i=>!i.undone).sort((a,b)=>b.ts-a.ts),ms=[...D.msgs].sort((a,b)=>b.ts-a.ts);
  const conv=[...new Set(D.chat.map(m=>m.fam))].map(id=>{const L=D.chat.filter(m=>m.fam===id).sort((a,b)=>b.ts-a.ts);return{id,last:L[0],un:L.filter(m=>m.from==='eltern'&&!m.read).length}}).sort((a,b)=>b.last.ts-a.last.ts);
  if(!aChat||!fam(aChat))aChat=conv[0]?.id||null;
  let ch=false;D.chat.forEach(m=>{if(m.fam===aChat&&m.from==='eltern'&&!m.read){m.read=true;ch=true}});if(ch)setTimeout(save,0);
@@ -624,6 +687,7 @@ function aNachrichten(){
  <div class="card chatadm"><div class="cl"><h3 style="margin-bottom:8px">Chats</h3>${conv.map(c=>`<button class="ci ${c.id===aChat?'on':''}" data-act="chat:${c.id}"><b>${esc(fam(c.id)?.name||'')}</b><span>${esc(c.last.text)}</span>${c.un&&c.id!==aChat?`<i class="badge">${c.un}</i>`:''}</button>`).join('')||'<div class="empty small">Noch keine Chats</div>'}</div>
   <div class="cr">${cf?`<div class="chathd"><div class="ava sm">${esc(cf.name.replace('Familie ','').slice(0,1))}</div><div><b>${esc(cf.name)}</b><div class="small mut">${esc(cf.parent)} · ${cf.kids.map(k=>esc(k.n)).join(', ')}</div></div></div>
   <div class="thread" id="thrA">${thread(cf.id,'centre')}</div>
+  <div class="qr">${QR.map((q,i)=>`<button type="button" class="qrb" data-act="qr:${i}">${esc(q)}</button>`).join('')}</div>
   <form id="fCA" class="composer in"><input id="cta" placeholder="Antwort an ${esc(cf.name)} …" autocomplete="off" aria-label="Antwort"><button aria-label="Senden">${I.send}</button></form>`:'<div class="empty">Wählen Sie einen Chat</div>'}</div></div>
  <div class="g2" style="margin-top:14px"><form id="fM" class="card"><h3>Neue Nachricht</h3>
   <label for="mto">An</label><select id="mto"><option value="alle">Alle Familien</option>${D.courses.map(c=>`<option value="${c.id}">Kurs ${esc(c.name)} (${WT[c.day]} ${c.time})</option>`).join('')}</select>
@@ -631,7 +695,7 @@ function aNachrichten(){
   <div class="row" style="margin-top:10px">${Object.keys(TPL).map(k=>`<button type="button" class="btn lt sm" data-tpl="${k}">${k}</button>`).join('')}</div>
   <button class="btn full" style="margin-top:14px">Senden</button></form>
  <div class="card"><h3>Abmeldungen</h3><div class="list" style="margin-top:6px">${ib.map(i=>`<div class="li" data-nid="${i.id}"><span class="k"><b>${IBL(i.type)} · ${esc(fam(i.fam)?.name||'')}</b><span class="mut small">${esc(i.text)} · ${ago(i.ts)}</span></span>${i.done?'<span class="pill gr">erledigt</span>':`<button class="btn lt sm" data-done="${i.id}">Erledigt</button>`}</div>`).join('')||'<div class="empty">Keine Abmeldungen</div>'}</div></div></div>
- <div class="card" style="margin-top:14px"><h3>Gesendet</h3><div class="list" style="margin-top:6px">${ms.map(m=>`<div class="li"><span class="k"><b>${m.to==='alle'?'Alle Familien':m.to.startsWith('fam:')?esc(fam(m.to.slice(4))?.name||''):'Kurs '+esc(course(m.to).name)}</b><span class="mut small">${esc(m.type==='review'?'Bewertungsbitte':m.text)}</span></span><span class="small mut">${ago(m.ts)}</span></div>`).join('')}</div></div>`;
+ <div class="card" style="margin-top:14px"><h3>Gesendet</h3><div class="list" style="margin-top:6px">${ms.map(m=>`<div class="li"><span class="k"><b>${m.to==='alle'?'Alle Familien':m.to.startsWith('fam:')?esc(fam(m.to.slice(4))?.name||''):'Kurs '+esc(course(m.to).name)}</b><span class="mut small">${esc(m.type==='review'?'Bewertungsbitte':m.text)}</span></span><span class="rd2">${(()=>{const rc=D.families.filter(f=>forFam(m,f)),rd=rc.filter(f=>(f.seen||0)>=m.ts).length;return `<span class="pill ${rd===rc.length?'ok':'gr'}" title="${rc.filter(f=>(f.seen||0)<m.ts).map(f=>f.name).join(', ')}">gelesen ${rd}/${rc.length}</span>`})()}<span class="small mut">${ago(m.ts)}</span></span></div>`).join('')}</div></div>`;
 }
 function aTermine(){
  const ev=[...D.events].sort((a,b)=>a.date.localeCompare(b.date));
@@ -642,12 +706,30 @@ function aTermine(){
   <label for="ex">Hinweis</label><input id="ex" placeholder="optional">
   <button class="btn full" style="margin-top:14px">Eintragen</button></form>
  <div class="card"><h3>Termine</h3><div class="list" style="margin-top:6px">${ev.map(e=>{const d=parse(e.date);return `<div class="li"><span class="k"><b>${esc(e.title)}</b><span class="mut small">${fd(d)}${d.getFullYear()} · ${esc(e.time)} · ${esc(e.text)}</span></span><button class="btn gh sm" data-del="${e.id}">Löschen</button></div>`}).join('')}</div></div></div>
+ <div class="g2" style="margin-top:14px"><form id="fF" class="card"><h3>Ferien eintragen</h3>
+  <label for="ft">Bezeichnung</label><input id="ft" required placeholder="z. B. Osterferien">
+  <div class="g2" style="gap:10px"><div><label for="ff">Von</label><input id="ff" type="date" required></div><div><label for="fb">Bis</label><input id="fb" type="date" required></div></div>
+  <button class="btn full" style="margin-top:14px">Eintragen</button><p class="small mut" style="margin:10px 0 0">In den Ferien zeigt die App keine Stunden an.</p></form>
+ <div class="card"><h3>Ferien</h3><div class="list" style="margin-top:6px">${[...D.ferien].sort((a,b)=>a.from.localeCompare(b.from)).map(x=>`<div class="li"><span class="k"><b>${esc(x.title)}</b><span class="mut small">${ferTxt(x)}</span></span><button class="btn gh sm" data-act="ferdel:${x.id}">Löschen</button></div>`).join('')||'<div class="empty">Keine Ferien</div>'}</div></div></div>
  <div class="card" style="margin-top:14px"><h3>Kurse und freie Plätze</h3><div class="list" style="margin-top:6px">${D.courses.map(c=>`<div class="li"><span class="k"><b>${esc(c.name)} · ${esc(c.age)}</b><span class="mut small">${WT[c.day]} ${c.time} · ${esc(c.room)} · ${esc(c.teacher)}</span></span><span class="row"><button class="btn gh sm" data-seat="${c.id}|-1" aria-label="weniger">−</button><b style="min-width:70px;text-align:center">${c.seats} frei</b><button class="btn gh sm" data-seat="${c.id}|1" aria-label="mehr">+</button></span></div>`).join('')}</div></div>`;
 }
+let aFam=null;
 function aFamilien(){
- return `<h1>Familien</h1><p class="mut" style="margin:0 0 16px">Hier sehen Sie, wie viele Familien über wen zu Ihnen gekommen sind.</p>
- 
- <div class="card"><div class="list">${D.families.map(f=>`<div class="li"><span class="k"><b>${esc(f.name)}</b><span class="mut small">${f.kids.map(k=>esc(k.n)+' ('+k.a+') · '+esc(course(k.c).name)).join(', ')}</span></span>${f.app?'<span class="pill ok">in der App</span>':'<span class="pill gr">noch nicht in der App</span>'}${D.trials.filter(t=>t.via===f.id&&t.status==='angemeldet').length?`<span class="pill ye">${D.trials.filter(t=>t.via===f.id&&t.status==='angemeldet').length} Empfehlung${D.trials.filter(t=>t.via===f.id&&t.status==='angemeldet').length>1?'en':''}</span>`:''}</div>`).join('')}</div></div>`;
+ const ref=f=>D.trials.filter(t=>t.via===f.id&&t.status==='angemeldet').length;
+ const cameVia=f=>{const t=D.trials.find(x=>x.parent===f.parent);return t?viaLabel(t.via):''};
+ const f=fam(aFam);
+ let det='';
+ if(f){const ab=D.inbox.filter(i=>i.fam===f.id&&!i.undone).sort((a,b)=>b.ts-a.ts),ch=D.chat.filter(m=>m.fam===f.id).sort((a,b)=>b.ts-a.ts).slice(0,3).reverse(),cv=cameVia(f);
+  det=`<div class="card fdet"><div class="fh"><div class="ava sm">${esc(f.name.replace('Familie ','').slice(0,1))}</div><div style="flex:1"><h2 style="margin:0">${esc(f.name)}</h2><div class="mut small">${esc(f.parent)}</div></div><button class="btn gh sm" data-act="famx">Schließen</button></div>
+  <div class="g2" style="margin-top:14px">
+   <div><div class="fl">Kinder</div>${f.kids.map(k=>{const c=course(k.c);return `<div class="li"><span class="k"><b>${esc(k.n)}, ${k.a} J.</b><span class="mut small">${esc(c.name)} · ${WT[c.day]} ${c.time}</span></span></div>`}).join('')}
+    <div class="fl" style="margin-top:12px">Status</div><div class="row">${f.app?'<span class="pill ok">in der App</span>':'<span class="pill gr">noch nicht in der App</span>'}${cv?`<span class="pill ye">${esc(cv)}</span>`:''}${ref(f)?`<span class="pill">${ref(f)} Familie${ref(f)>1?'n':''} empfohlen</span>`:''}${f.reviewed?'<span class="pill">Google-Link geöffnet</span>':''}</div>
+    <div class="fl" style="margin-top:12px">Abmeldungen</div>${ab.map(i=>`<div class="small" style="padding:4px 0">${esc(i.text)} <span class="mut">· ${ago(i.ts)}</span></div>`).join('')||'<div class="small mut">Keine</div>'}</div>
+   <div><div class="fl">Letzte Nachrichten</div><div class="thread mini">${ch.map(m=>`<div class="bub ${m.from==='centre'?'me':'them'}"><p>${esc(m.text)}</p><span class="tm">${hm(m.ts)}</span></div>`).join('')||'<div class="small mut">Noch kein Chat</div>'}</div>
+    <button class="btn sm" style="margin-top:10px" data-act="famchat:${f.id}">${I.chat}<span>Chat öffnen</span></button></div></div></div>`}
+ return `<h1>Familien</h1><p class="mut" style="margin:0 0 16px">Klicken Sie auf eine Familie für alle Details. Bei Empfehlungen sehen Sie, über wen sie gekommen ist.</p>
+ ${det}
+ <div class="card" style="margin-top:${det?'14px':'0'}"><div class="list">${D.families.map(x=>`<button class="li fli ${x.id===aFam?'on':''}" data-act="fam:${x.id}"><span class="k"><b>${esc(x.name)}</b><span class="mut small">${x.kids.map(k=>esc(k.n)+' ('+k.a+') · '+esc(course(k.c).name)).join(', ')}</span></span>${x.app?'<span class="pill ok">in der App</span>':'<span class="pill gr">noch nicht in der App</span>'}${ref(x)?`<span class="pill ye">${ref(x)} Empfehlung${ref(x)>1?'en':''}</span>`:''}<span class="chev">›</span></button>`).join('')}</div></div>`;
 }
 
 /* ---------- Router ---------- */
@@ -663,7 +745,7 @@ function afterRender(){
 function _render(){
  const h=location.hash.replace(/^#\/?/,''),[a,b]=h.split('/'),s=sess.get();let html;
  if(MODE==='leitung'){
-  if(a==='leitung'&&s.role==='leitung'){const t=b||'uebersicht';$('#root').innerHTML=adminShell(t,({uebersicht:aUebersicht,probestunden:aProbe,nachrichten:aNachrichten,termine:aTermine,familien:aFamilien}[t]||aUebersicht)());setTimeout(chatScroll,0);return}
+  if(a==='leitung'&&s.role==='leitung'){const t=b||'uebersicht';$('#root').innerHTML=adminShell(t,({uebersicht:aUebersicht,woche:aWoche,probestunden:aProbe,nachrichten:aNachrichten,termine:aTermine,familien:aFamilien}[t]||aUebersicht)());setTimeout(chatScroll,0);return}
   if(s.role==='leitung')return go('#/leitung/uebersicht');
   if(a!=='login-leitung')return go('#/login-leitung');
   $('#root').innerHTML=vLoginLeitung();return}
@@ -679,7 +761,7 @@ function _render(){
   if(t==='chat'&&D.chat.some(m=>m.fam===f.id&&m.from==='centre'&&m.ts>(f.chatSeen||0))){f.chatSeen=Date.now();save()}
   html=parentShell(t,esc(T[0]),T[1](f))+sheet;if(t==='start'){f.seen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}}
  else if(a==='leitung'){if(s.role!=='leitung')return go('#/login-leitung');const t=b||'uebersicht';
-  html=adminShell(t,({uebersicht:aUebersicht,probestunden:aProbe,nachrichten:aNachrichten,termine:aTermine,familien:aFamilien}[t]||aUebersicht)())}
+  html=adminShell(t,({uebersicht:aUebersicht,woche:aWoche,probestunden:aProbe,nachrichten:aNachrichten,termine:aTermine,familien:aFamilien}[t]||aUebersicht)())}
  else html=s.role==='eltern'?(go('#/eltern/start'),''):vWelcome();
  if(html==='')return;
  $('#root').innerHTML=html+demoBtn();
@@ -734,11 +816,25 @@ document.addEventListener('click',e=>{
  else if(a==='card'){makeCard(f).then(u=>{sheet=cardSheet(f,u);render()})}
  else if(a==='shareCard'){const link=base()+'#/e/'+f.id;const file=cardBlob&&new File([cardBlob],'einladung.png',{type:'image/png'});if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:'Kostenlose Probestunde im '+D.centre.name+': '+link}).catch(()=>{})}else{navigator.clipboard?.writeText(link).catch(()=>{});toast('Link kopiert','Bild speichern und zusammen mit dem Link verschicken.')}}
  else if(a==='notif'){Notification.requestPermission().then(()=>render())}
+ else if(a&&a.startsWith('ferdel:')){D.ferien=D.ferien.filter(x=>x.id!==a.slice(7));save();render()}
+ else if(a&&a.startsWith('qr:')){const tx=QR[+a.slice(3)];if(tx&&aChat){D.chat.push({id:uid(),fam:aChat,from:'centre',text:tx,ts:Date.now(),read:false});save();render()}}
+ else if(a&&a.startsWith('famchat:')){aChat=a.slice(8);go('#/leitung/nachrichten')}
+ else if(a&&a.startsWith('fam:')){aFam=a.slice(4);render();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='famx'){aFam=null;render()}
+ else if(a&&a.startsWith('cano:')){canOpen=a.slice(5);canR='lehrkraft';render()}
+ else if(a&&a.startsWith('canr:')){canR=a.slice(5);render()}
+ else if(a==='canx'){canOpen=null;render()}
+ else if(a&&a.startsWith('cando:')){const [cid,ds]=a.slice(6).split('|'),c=course(cid);D.cancel.push({id:uid(),course:cid,date:ds,reason:canR,ts:Date.now()});
+  D.msgs.push({id:uid(),to:cid,type:'ausfall',text:`Die Stunde ${c.name} am ${fd(parse(ds))} um ${c.time} fällt leider aus (${CR[canR]}). Wir melden uns wegen eines Nachholtermins.`,ts:Date.now()});
+  const nf=D.families.filter(f=>f.kids.some(k=>k.c===cid)).length;canOpen=null;save();render();toast('Stunde abgesagt',`${nf} Familien wurden benachrichtigt.`)}
+ else if(a&&a.startsWith('uncan:')){const [cid,ds]=a.slice(6).split('|'),c=course(cid);D.cancel=D.cancel.filter(x=>!(x.course===cid&&x.date===ds));
+  D.msgs.push({id:uid(),to:cid,type:'info',text:`Gute Nachricht: Die Stunde ${c.name} am ${fd(parse(ds))} um ${c.time} findet doch statt.`,ts:Date.now()});save();render();toast('Stunde findet statt','Die Familien wurden informiert.')}
+ else if(a&&a.startsWith('undo:')){const i=D.inbox.find(x=>x.id===a.slice(5));if(i){i.undone=true;i.done=true;D.chat.push({id:uid(),fam:i.fam,from:'eltern',text:`${i.kid} ist am ${fd(parse(i.date))} doch dabei.`,ts:Date.now(),read:false})}save();render();toast('Alles klar','Das Centre weiß Bescheid.')}
  else if(a&&a.startsWith('chat:')){aChat=a.slice(5);render()}
  else if(a==='abs'){ab={d:0,r:'krank'};sheet=absSheet(f);render()}
  else if(a&&a.startsWith('abs:')){const [,kk,v]=a.split(':');const note=$('#abn')?.value||'';if(kk==='d')ab.d=+v;else ab.r=v;sheet=absSheet(f);render();if($('#abn'))$('#abn').value=note}
  else if(a==='absSend'){const k=f.kids[0],c=course(k.c),d=nextDates(c,3)[ab.d];if(!d)return;const note=($('#abn')?.value||'').trim();
-  const atx=`${k.n} kommt am ${fd(d)} nicht · ${GR[ab.r]}${note?' · „'+note+'“':''}`;D.inbox.push({id:uid(),fam:f.id,type:ab.r==='krank'?'krank':'abwesend',text:atx,ts:Date.now()});D.chat.push({id:uid(),fam:f.id,from:'eltern',text:'Abmeldung: '+atx,ts:Date.now(),read:false});
+  const atx=`${k.n} kommt am ${fd(d)} nicht · ${GR[ab.r]}${note?' · „'+note+'“':''}`;D.inbox.push({id:uid(),fam:f.id,type:ab.r==='krank'?'krank':'abwesend',kid:k.n,course:c.id,date:ymd(d),reason:ab.r,text:atx,ts:Date.now()});D.chat.push({id:uid(),fam:f.id,from:'eltern',text:'Abmeldung: '+atx,ts:Date.now(),read:false});
   sheet='';save();render();toast('Abgemeldet',ab.r==='krank'?'Gute Besserung! Das Centre weiß Bescheid.':'Danke, das Centre weiß Bescheid.')}
  else if(a==='icsNext'){const k=f.kids[0],c=course(k.c);ics(c.name+' ('+k.n+')',nextDates(c,1)[0],45,'Raum: '+c.room)}
  else if(a==='icsTrial'){const t2=bk.done,c=course(t2.course),d=parse(t2.date);const [hh,mm]=c.time.split(':').map(Number);d.setHours(hh,mm);ics('Probestunde '+c.name,d,45,'Kostenlose Probestunde für '+t2.child)}
@@ -756,6 +852,7 @@ document.addEventListener('submit',e=>{
   const t={id:uid(),child:v('bn'),age:+v('ba')||0,course:c.id,date:ymd(d),parent:v('bp'),contact:v('bt'),via:bk.via||'direkt',status:'gebucht',ts:Date.now()};
   D.trials.push(t);bk.done=t;save();render();window.scrollTo(0,0)}
  else if(id==='fM'){const tx=v('mtx');if(!tx)return;D.msgs.push({id:uid(),to:$('#mto').value,type:'info',text:tx,ts:Date.now()});save();render();toast('Gesendet','Die Nachricht ist bei den Familien angekommen.')}
+ else if(id==='fF'){if(!v('ft')||!v('ff'))return;const to=v('fb')&&v('fb')>=v('ff')?v('fb'):v('ff');D.ferien.push({id:uid(),from:v('ff'),to,title:v('ft')});save();render();toast('Eingetragen','Die Ferien erscheinen jetzt in der App der Familien.')}
  else if(id==='fE'){if(!v('et')||!v('ed'))return;D.events.push({id:uid(),date:v('ed'),time:v('eh')||'10:00',title:v('et'),text:v('ex')});save();render();toast('Eingetragen','Der Termin steht jetzt im Kalender der Familien.')}
 });
 
