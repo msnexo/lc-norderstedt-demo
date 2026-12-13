@@ -630,7 +630,7 @@ function vBook(via){
   <button class="btn gh full" style="margin-top:12px" data-act="bkAgain">Weitere Probestunde buchen</button></main></div>`}
  const c=course(bk.course),sl=nextDates(c,4);
  return `<div class="app bk">${head}<main class="main">
- ${ref?`<div class="card" style="background:var(--cy2);border-color:var(--cy3)"><b>${esc(first(ref.parent))} hat uns empfohlen.</b><div class="small mut">Schön, dass Sie da sind! Die erste Stunde ist kostenlos und unverbindlich.</div></div>`:`<div class="card"><b>Englisch und Mathe für Kinder von 1 bis 14 Jahren.</b><div class="small mut">Die erste Stunde ist kostenlos und unverbindlich.</div></div>`}
+ ${ref?`<div class="card" style="background:var(--cy2);border-color:var(--cy3)"><b>${esc(first(ref.parent))} hat uns empfohlen.</b><div class="small mut">Schön, dass Sie da sind! Die erste Stunde ist kostenlos und unverbindlich.</div></div>`:`<div class="card"><b>Englisch für Kinder von 1 bis 14 Jahren.</b><div class="small mut">Die erste Stunde ist kostenlos und unverbindlich.</div></div>`}
  <form id="fB" class="card" style="margin-top:12px">
   <label for="bc">Kurs</label><select id="bc">${D.courses.map(x=>`<option value="${x.id}" ${x.id===bk.course?'selected':''}>${esc(x.name)} · ${esc(x.age)}</option>`).join('')}</select>
   <label>Termin</label><div class="slots">${sl.map((d,i)=>`<button type="button" class="slot ${i===bk.slot?'on':''}" data-slot="${i}">${fd(d)} ${c.time}</button>`).join('')||'<span class="mut small">Gerade keine freien Termine</span>'}</div>
