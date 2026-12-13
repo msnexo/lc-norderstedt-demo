@@ -181,6 +181,43 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 .chip2 i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.chip2:hover{background:#eef6fb}.chip2.can{color:#9aa4b2;text-decoration:line-through}
 .more{display:block;font-size:11px;font-weight:800;color:var(--mut);padding:1px 4px}
 @media(max-width:860px){.mog{grid-auto-rows:minmax(80px,auto)}.chip2{font-size:10px}.calbar .ct{font-size:20px}}
+.dhero{display:flex;gap:18px;align-items:stretch;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#1fc0fd 0%,#0a8ef5 100%);border-radius:26px;padding:26px 26px;color:#fff;position:relative;overflow:hidden}
+.dhero:before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14)}
+.dhero:after{content:"";position:absolute;left:30%;bottom:-120px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.dh1{position:relative;z-index:1;align-self:center}.dh1 .dd{font-weight:800;opacity:.85}.dh1 h1{color:#fff;font-size:32px;margin:4px 0 8px}.dh1 p{margin:0;font-size:16px;opacity:.95}
+.dnext{position:relative;z-index:1;background:rgba(255,255,255,.95);color:var(--ink);border-radius:20px;padding:16px 18px;min-width:230px;text-decoration:none;box-shadow:0 14px 30px -14px rgba(0,40,90,.5);display:flex;flex-direction:column;transition:transform .2s}
+.dnext:hover{transform:translateY(-3px)}.dnext.off{opacity:.85}
+.dnt{font-size:34px;font-weight:900;line-height:1.1}.dnc{display:flex;align-items:center;gap:8px;font-weight:800}.dnc i{width:10px;height:10px;border-radius:50%}
+.dnext .pill{align-self:flex-start}
+.dsec{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:22px 2px 10px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tdi{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.tdi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.tdi:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(16,35,58,.35)}
+.tic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}.tic svg{width:20px;height:20px}
+.tn{font-size:26px;font-weight:900}.tl{font-weight:700;font-size:14px;flex:1}.tar{color:var(--mut);font-weight:900}
+.alldone{display:flex;align-items:center;gap:12px}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kc4{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kc4.hi{background:linear-gradient(135deg,#0063e3,#1f8ff0);color:#fff;border:0}.kc4.hi .kl{color:#d4e7ff}
+.kn{font-size:36px;font-weight:900;line-height:1}.kn small{font-size:18px;color:var(--mut);font-weight:800}.kl{font-size:14px;font-weight:800;color:var(--mut);margin-top:4px}.ks{font-size:12px;color:var(--mut);margin-top:2px}
+.kic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}.kic svg{width:26px;height:26px}
+.ring{flex:none}
+.dn{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.dnw{position:relative;width:150px;height:150px}.dnm{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.dnm b{font-size:30px;font-weight:900;line-height:1}.dnm span{font-size:12px;color:var(--mut);font-weight:700}
+.dnl{flex:1;min-width:160px;display:grid;gap:10px}.dnl div{display:flex;align-items:center;gap:10px;font-size:14px}.dnl i{width:12px;height:12px;border-radius:4px;flex:none}.dnl span{flex:1;font-weight:700}.dnl b{font-size:16px}.dnl em{font-style:normal;color:var(--mut);font-size:12px;width:40px;text-align:right}
+.w7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.w7d{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);padding:8px 2px;border-radius:14px;transition:background .15s}.w7d:hover{background:#f0f8fd}
+.w7d.td{background:var(--cy2)}.w7n{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase}.w7d b{font-size:18px}
+.w7s{display:flex;flex-direction:column;gap:4px;width:100%;align-items:center;min-height:70px;justify-content:flex-start;margin-top:4px}
+.w7i{width:70%;height:22px;border-radius:7px;background:var(--c);position:relative}.w7i.can{background:repeating-linear-gradient(135deg,#e5e7eb,#e5e7eb 4px,#f3f4f6 4px,#f3f4f6 8px)}
+.w7i em{position:absolute;right:-6px;top:-6px;background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:900;border-radius:99px;min-width:16px;height:16px;display:grid;place-items:center;border:2px solid #fff}
+.w7f{width:70%;height:70px;border-radius:8px;background:repeating-linear-gradient(45deg,#e6f6ec,#e6f6ec 5px,#d2efdc 5px,#d2efdc 10px)}
+.feed{display:grid;gap:2px;margin-top:8px}.fi{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.fi:last-child{border-bottom:0}
+.fi .k{flex:1;min-width:0}.fi .k b{display:block;font-size:14px}.fi .k span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}.fic svg{width:18px;height:18px}
+.gwrap{position:relative;width:84px;height:84px;flex:none}.gwrap b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:900}
+@media(max-width:1000px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dh1 h1{font-size:26px}.dnext{min-width:0;width:100%}.kn{font-size:30px}}
 .rd2{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
 .qr{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
 .qrb{flex:none;border:1px solid var(--cy3);background:var(--cy2);color:var(--bl);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -658,26 +695,59 @@ function adminShell(tab,body){
  <div class="foot"><button class="btn gh sm" data-act="reset">Demo zurücksetzen</button><button class="btn gh sm" data-act="logout">Abmelden</button></div></nav>
  <div><div class="mtop"><img src="logo.png" alt=""><b class="small">${esc(D.centre.name)}</b></div><main class="amain">${body}</main></div></div>`;
 }
+const WTL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+function ring(v,max,col,size=64,sw=8){const R=(size-sw)/2,C=2*Math.PI*R,f=max?Math.min(v/max,1):0;
+ return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="#eef3f8" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`}
+function donut(parts,size=150,sw=22){const R=(size-sw)/2,C=2*Math.PI*R,tot=parts.reduce((x,p)=>x+p.v,0)||1;let off=0;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Verteilung">${parts.filter(p=>p.v).map(p=>{const len=C*p.v/tot,gap=parts.filter(q=>q.v).length>1?3:0;const el=`<circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${p.c}" stroke-width="${sw}" stroke-dasharray="${Math.max(len-gap,0)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"><title>${esc(p.l)}: ${p.v}</title></circle>`;off+=len;return el}).join('')}</svg>`}
 function aUebersicht(){
- const tm=D.trials.filter(t=>thisMonth(t.ts)),g=tm.filter(t=>t.via==='google').length,dr=tm.filter(t=>t.via==='direkt').length,e=tm.length-g-dr;
+ const now=new Date(),t0=sod(now);
+ const tm=D.trials.filter(t=>thisMonth(t.ts)),all=D.trials;
  const anm=D.trials.filter(t=>t.status==='angemeldet'&&thisMonth(t.enr||t.ts)).length;
- const app=D.families.filter(f=>f.app).length;
- const pct=v=>tm.length?v/tm.length*100:0;
- const act=[...D.trials.map(t=>({ts:t.ts,h:`<b>Probestunde: ${esc(t.child)}, ${t.age} J.</b><span class="mut small">${esc(course(t.course).name)} · ${esc(viaLabel(t.via))}</span>`})),
-  ...D.inbox.map(i=>({ts:i.ts,h:`<b>${IBL(i.type)}: ${esc(fam(i.fam)?.name||'')}</b><span class="mut small">${esc(i.text)}</span>`})),
-  ...D.chat.filter(m=>m.from==='eltern').map(m=>({ts:m.ts,h:`<b>Chat: ${esc(fam(m.fam)?.name||'')}</b><span class="mut small">${esc(m.text)}</span>`})),
-  ...D.msgs.map(m=>({ts:m.ts,h:`<b>Nachricht gesendet</b><span class="mut small">${esc(m.type==='review'?'Bewertungsbitte an alle Familien':m.text)}</span>`}))].sort((a,b)=>b.ts-a.ts).slice(0,7);
- const lastRev=D.msgs.filter(m=>m.type==='review').sort((a,b)=>b.ts-a.ts)[0];
+ const app=D.families.filter(f=>f.app).length,rev=D.families.filter(f=>f.reviewed).length,nf=D.families.length;
+ const src=[{l:'Google',v:all.filter(t=>t.via==='google').length,c:'#1fc0fd'},{l:'Empfehlung',v:all.filter(t=>fam(t.via)).length,c:'#f5b301'},{l:'Direkt',v:all.filter(t=>t.via==='direkt').length,c:'#0063e3'}];
+ const totSrc=src.reduce((x,p)=>x+p.v,0);
+ const unChat=D.chat.filter(m=>m.from==='eltern'&&!m.read).length,openAbs=D.inbox.filter(i=>!i.done&&!i.undone).length;
+ const upTr=D.trials.filter(t=>t.status==='gebucht').length,lastRev=D.msgs.filter(m=>m.type==='review').sort((a,b)=>b.ts-a.ts)[0];
  const nl=D.courses.map(c=>({c,d:nextDates(c,1)[0]})).filter(x=>x.d).sort((a,b)=>a.d-b.d)[0];
- const nlA=nl?D.families.flatMap(f=>f.kids.filter(k=>k.c===nl.c.id).map(k=>absOf(f.id,k.n,ymd(nl.d)))).filter(Boolean).length:0;
- return `<h1>Guten Tag, Kathrin</h1><p class="mut" style="margin:0">So läuft es in diesem Monat.</p>
- ${nl?`<a class="card nlb" href="#/leitung/woche"><div><div class="small" style="font-weight:800;opacity:.8">Nächste Stunde</div><b>${fd(nl.d)} · ${nl.c.time} · ${esc(nl.c.name)}</b></div><span class="pill ${isCan(nl.c.id,ymd(nl.d))?'red':nlA?'ye':'ok'}">${isCan(nl.c.id,ymd(nl.d))?'Fällt aus':nlA?nlA+' abgemeldet':'alle da'}</span><span class="small" style="font-weight:800">Wochenplan →</span></a>`:''}
- <div class="kpis"><div class="kpi hi"><div class="n">${tm.length}</div><div class="s">Probestunden</div></div><div class="kpi"><div class="n">${anm}</div><div class="s">Anmeldungen</div></div><div class="kpi"><div class="n">${app}<span class="mut" style="font-size:18px"> / ${D.families.length}</span></div><div class="s">Familien in der App</div></div><div class="kpi"><div class="n">${tm.length-g-dr}</div><div class="s">über Empfehlungen</div></div></div>
- <div class="card"><b>Woher kommen die Probestunden?</b><div class="bar"><i style="width:${pct(g)}%;background:var(--cy)"></i><i style="width:${pct(e)}%;background:var(--ye)"></i><i style="width:${pct(dr)}%;background:var(--bl)"></i></div>
- <div class="leg"><span><b style="background:var(--cy)"></b>Google ${g}</span><span><b style="background:var(--ye)"></b>Empfehlung von Familien ${e}</span><span><b style="background:var(--bl)"></b>Direkt ${dr}</span></div></div>
- <div class="g2" style="margin-top:14px"><div class="card"><h3>Letzte Aktivität</h3><div class="list" style="margin-top:6px">${act.map(a=>`<div class="li"><span class="k">${a.h}</span><span class="small mut">${ago(a.ts)}</span></div>`).join('')}</div></div>
- <div class="card"><h3>Google-Bewertungen</h3><div class="kpi2"><b>${D.families.filter(f=>f.reviewed).length}</b><span>von ${D.families.length} Familien haben den Bewertungslink geöffnet</span></div><div class="bar" style="margin:8px 0 10px"><i style="width:${Math.round(100*D.families.filter(f=>f.reviewed).length/D.families.length)}%;background:var(--cy)"></i></div><p class="mut small" style="margin:0 0 12px">Bitten Sie alle Familien um eine Bewertung, am besten nach dem Zeugnis. Ohne Belohnung, so wie Google es verlangt.</p>
- <button class="btn" data-act="review">Bewertungsbitte an alle senden</button>${lastRev?`<p class="small mut" style="margin:10px 0 0">Zuletzt gesendet: ${ago(lastRev.ts)}</p>`:''}</div></div>`;
+ const nlKids=nl?D.families.flatMap(f=>f.kids.filter(k=>k.c===nl.c.id).map(k=>absOf(f.id,k.n,ymd(nl.d)))):[];
+ const nlA=nlKids.filter(Boolean).length,nlCan=nl&&isCan(nl.c.id,ymd(nl.d));
+ const week=[...Array(7)].map((_,i)=>{const d=sod(new Date(t0.getTime()+i*DAY+3*36e5));return{d,...dayItems(d)}});
+ const wLes=week.reduce((x,w)=>x+w.items.filter(i=>i.t==='c').length,0),wAb=week.reduce((x,w)=>x+w.items.reduce((y,i)=>y+(i.ab||0),0),0);
+ const todo=[unChat&&{n:unChat,l:unChat===1?'neue Chat-Nachricht':'neue Chat-Nachrichten',i:I.chat,go:'#/leitung/nachrichten',c:'#0063e3'},
+  openAbs&&{n:openAbs,l:openAbs===1?'Abmeldung ansehen':'Abmeldungen ansehen',i:I.cal,go:'#/leitung/woche',c:'#f5b301'},
+  upTr&&{n:upTr,l:upTr===1?'Probestunde steht an':'Probestunden stehen an',i:I.child,go:'#/leitung/probestunden',c:'#12a150'}].filter(Boolean);
+ const AI={probe:[I.child,'#12a150'],abm:[I.cal,'#f5b301'],chat:[I.chat,'#0063e3'],info:[I.chart,'#1fc0fd']};
+ const act=[...D.trials.map(t=>({ts:t.ts,k:'probe',t:`Probestunde gebucht: ${esc(t.child)}, ${t.age} J.`,s:`${esc(course(t.course).name)} · ${esc(viaLabel(t.via))}`})),
+  ...D.inbox.filter(i=>!i.undone).map(i=>({ts:i.ts,k:'abm',t:`${IBL(i.type)} · ${esc(fam(i.fam)?.name||'')}`,s:esc(i.text)})),
+  ...D.chat.filter(m=>m.from==='eltern'&&!m.text.startsWith('Abmeldung')).map(m=>({ts:m.ts,k:'chat',t:`Chat · ${esc(fam(m.fam)?.name||'')}`,s:esc(m.text)})),
+  ...D.msgs.map(m=>({ts:m.ts,k:'info',t:m.type==='review'?'Bewertungsbitte gesendet':'Info gesendet',s:esc(m.type==='review'?'an alle Familien':m.text)}))].sort((a,b)=>b.ts-a.ts).slice(0,6);
+ const conv=tm.length?Math.round(anm/tm.length*100):0;
+ return `<section class="dhero"><div class="dh1"><div class="small dd">${WTL[now.getDay()]}, ${now.getDate()}. ${MOL[now.getMonth()]}</div><h1>Guten Tag, Kathrin 👋</h1>
+   <p>Diese Woche: <b>${wLes} Stunden</b>${wAb?` · <b>${wAb} ${wAb===1?'Abmeldung':'Abmeldungen'}</b>`:''}${upTr?` · <b>${upTr} ${upTr===1?'Probestunde':'Probestunden'}</b>`:''}</p></div>
+  ${nl?`<a class="dnext ${nlCan?'off':''}" href="#/leitung/kalender"><div class="small" style="font-weight:800;opacity:.75">Nächste Stunde</div><b class="dnt">${nl.c.time}</b><div class="dnc"><i style="background:${CCOL[nl.c.id]}"></i>${esc(nl.c.name)}</div><div class="small" style="opacity:.8">${fd(nl.d)} · ${esc(nl.c.room)} · ${esc(nl.c.teacher)}</div>
+   <span class="pill ${nlCan?'red':nlA?'ye':'ok'}" style="margin-top:10px">${nlCan?'Fällt aus':nlA?`${nlKids.length-nlA} von ${nlKids.length} da`:`alle ${nlKids.length} da`}</span></a>`:''}</section>
+ <div class="dsec">Zu erledigen</div>
+ ${todo.length?`<div class="todo">${todo.map(x=>`<a class="tdi" href="${x.go}" style="--c:${x.c}"><span class="tic">${x.i}</span><span class="tn">${x.n}</span><span class="tl">${x.l}</span><span class="tar">→</span></a>`).join('')}</div>`:`<div class="card alldone"><span class="ic2">${I.check}</span><b>Alles erledigt.</b><span class="mut small">Schönen Tag!</span></div>`}
+ <div class="dsec">Dieser Monat</div>
+ <div class="k4">
+  <div class="kc4 hi"><div><div class="kn">${tm.length}</div><div class="kl">Probestunden</div></div><span class="kic">${I.child}</span></div>
+  <div class="kc4"><div><div class="kn">${anm}</div><div class="kl">Anmeldungen</div><div class="ks">${tm.length?conv+' % der Probestunden':'noch keine Probestunden'}</div></div>${ring(anm,tm.length||1,'#12a150')}</div>
+  <div class="kc4"><div><div class="kn">${app}<small>/${nf}</small></div><div class="kl">Familien in der App</div></div>${ring(app,nf,'#1fc0fd')}</div>
+  <div class="kc4"><div><div class="kn">${rev}<small>/${nf}</small></div><div class="kl">Google-Bewertungen</div></div>${ring(rev,nf,'#f5b301')}</div></div>
+ <div class="g2" style="margin-top:14px">
+  <div class="card"><h3>Woher kommen neue Familien?</h3><p class="mut small" style="margin:2px 0 10px">Alle Probestunden, nach Herkunft</p>
+   <div class="dn"><div class="dnw">${donut(src)}<div class="dnm"><b>${totSrc}</b><span>gesamt</span></div></div>
+   <div class="dnl">${src.map(p=>`<div><i style="background:${p.c}"></i><span>${p.l}</span><b>${p.v}</b><em>${totSrc?Math.round(p.v/totSrc*100):0} %</em></div>`).join('')}</div></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>Die nächsten 7 Tage</h3><a class="small" href="#/leitung/kalender" style="font-weight:800">Kalender →</a></div>
+   <div class="w7">${week.map((w,i)=>`<a class="w7d ${i===0?'td':''}" href="#/leitung/kalender"><span class="w7n">${WT[w.d.getDay()]}</span><b>${w.d.getDate()}</b>
+    <div class="w7s">${w.fer?'<span class="w7f" title="Ferien"></span>':w.items.map(it=>`<span class="w7i ${it.can?'can':''}" style="--c:${it.col}" title="${esc(it.title)} ${String(Math.floor(it.start/60)).padStart(2,'0')}:${String(it.start%60).padStart(2,'0')}${it.ab?' · '+it.ab+' abgemeldet':''}${it.can?' · fällt aus':''}">${it.ab?`<em>${it.ab}</em>`:''}</span>`).join('')}</div></a>`).join('')}</div>
+   <p class="small mut" style="margin:10px 0 0">Jeder Balken ist eine Stunde. Die Zahl zeigt Abmeldungen.</p></div></div>
+ <div class="g2" style="margin-top:14px">
+  <div class="card"><h3>Letzte Aktivität</h3><div class="feed">${act.map(x=>`<div class="fi"><span class="fic" style="--c:${AI[x.k][1]}">${AI[x.k][0]}</span><div class="k"><b>${x.t}</b><span class="mut small">${x.s}</span></div><span class="small mut">${ago(x.ts)}</span></div>`).join('')}</div></div>
+  <div class="card gcard"><div class="row" style="gap:14px;align-items:center"><div class="gwrap">${ring(rev,nf,'#f5b301',84,10)}<b>${nf?Math.round(rev/nf*100):0}%</b></div><div><h3 style="margin:0">Google-Bewertungen</h3><p class="mut small" style="margin:4px 0 0">${rev} von ${nf} Familien haben den Bewertungslink geöffnet.</p></div></div>
+   <p class="small" style="margin:14px 0 12px">Am besten nach dem Zeugnis um eine Bewertung bitten. Ohne Belohnung, so wie Google es verlangt.</p>
+   <button class="btn full" data-act="review">Bewertungsbitte an alle senden</button>${lastRev?`<p class="small mut" style="margin:10px 0 0">Zuletzt gesendet: ${ago(lastRev.ts)}</p>`:''}</div></div>`;
 }
 function aProbe(){
  const st={gebucht:'',['war da']:'ye',angemeldet:'ok',abgesagt:'red'};
