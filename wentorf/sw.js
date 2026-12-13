@@ -1,4 +1,4 @@
-const CACHE = 'lc-wentorf-' + '115314';
+const CACHE = 'lc-wentorf-' + '120626';
 const FILES = ['./', './index.html', './logo.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

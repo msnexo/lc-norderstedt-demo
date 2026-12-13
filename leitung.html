@@ -372,6 +372,10 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 .choice button:hover,.card.act:hover{transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+.reg .rgm{padding:10px 0;border-bottom:1px solid var(--line)}.reg .rgm:last-child{border-bottom:0}.reg .rgm p{margin:4px 0 0;color:var(--mut)}.reg .rgm.nu b{color:var(--bl)}
+.reg h3{margin-bottom:6px}.rgt{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rgt:last-child{border-bottom:0}
+.rgc{width:28px;height:28px;border-radius:9px;border:2px solid var(--cy3);background:#fff;display:grid;place-items:center;flex:none;color:#fff;padding:0;transition:background .2s}.rgc svg{width:16px;height:16px}.rgc:hover{border-color:var(--bl)}
+.rgt.dn .rgc{background:var(--ok);border-color:var(--ok)}.rgt.dn b{text-decoration:line-through;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -410,6 +414,41 @@ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
 star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'};
 
+/*REGSEED-START*/
+const RKEY='hd-nord-region-v1';
+function regSeed(){const now=Date.now(),H=36e5,DD=864e5;
+ return {ver:1,mail:true,
+ rund:[
+  {id:'r1',ts:now-DD-3*H,to:'alle',aud:'leitung',title:'Neue Liedkarten für Englisch Kids',text:'Liebe Centre-Leitungen, die neuen Liedkarten für Englisch Kids sind da. Bitte melden Sie bis Freitag, wie viele Sets Sie brauchen. Viele Grüße, Richard',read:{rahlstedt:now-DD,bergstedt:now-DD+2*H,blankenese:now-20*H,eimsbuettel:now-22*H,lokstedt:now-18*H,ahrensburg:now-DD+H,pinneberg:now-12*H,tostedt:now-10*H,verden:now-9*H,bremen:now-8*H}},
+  {id:'r2',ts:now-4*DD,to:['ahrensburg','elmshorn','norderstedt','pinneberg','wentorf'],aud:'leitung',title:'Weihnachtsferien Schleswig-Holstein',text:'Kurze Erinnerung: In Schleswig-Holstein sind vom 21.12. bis 06.01. Ferien. Tragen Sie die Ferien bitte im Kalender Ihrer App ein, dann sehen die Eltern sie automatisch.',read:{ahrensburg:now-4*DD+H,elmshorn:now-3*DD,pinneberg:now-4*DD+3*H,wentorf:now-4*DD+2*H}},
+  {id:'r3',ts:now-6*DD,to:'alle',aud:'eltern',title:'Schöne Feiertage',text:'Helen Doron English Nord wünscht allen Familien eine schöne Adventszeit! Danke, dass Ihre Kinder bei uns Englisch lernen.',read:{}}],
+ tasks:[
+  {id:'t1',ts:now-3*DD,cid:'norderstedt',title:'Fotos vom Weihnachtsfest für Instagram schicken',due:'2026-12-18',done:null},
+  {id:'t2',ts:now-5*DD,cid:'rahlstedt',title:'Zeugnisse für Januar vorbereiten',due:'2027-01-15',done:null},
+  {id:'t3',ts:now-2*DD,cid:'wentorf',title:'Foto vom Eingang für das Google-Profil hochladen',due:'2026-12-20',done:null},
+  {id:'t4',ts:now-8*DD,cid:'eimsbuettel',title:'Neuen Kurs Englisch Kids planen (Warteliste)',due:'2026-12-16',done:now-DD},
+  {id:'t5',ts:now-6*DD,cid:'grimmen',title:'Probestunden-Aktion für Januar vorbereiten',due:'2026-12-11',done:null},
+  {id:'t6',ts:now-9*DD,cid:'verden',title:'Bewertungsbitte nach den Zeugnissen senden',due:'2026-12-10',done:null},
+  {id:'t7',ts:now-7*DD,cid:'blankenese',title:'Ferien im App-Kalender eintragen',due:'2026-12-15',done:now-2*DD}],
+ events:[
+  {id:'e1',date:'2027-01-13',title:'Regionstreffen Centre-Leitungen (online)'},
+  {id:'e2',date:'2027-01-23',title:'Fortbildung neue Lehrkräfte, Hamburg'},
+  {id:'e3',date:'2027-03-06',title:'Tag der offenen Tür in allen Centres'}]}}
+function RG(){try{return JSON.parse(localStorage.getItem(RKEY))}catch(e){return null}}
+function RGset(r){try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}}
+function RGget(){let r=RG();if(!r||!r.ver){r=regSeed();RGset(r)}return r}
+/*REGSEED-END*/
+const CSLUG='norderstedt';
+const toMe=m=>m.to==='alle'||(Array.isArray(m.to)&&m.to.includes(CSLUG));
+function regBlock(){const r=RGget();
+ const ms=r.rund.filter(m=>m.aud==='leitung'&&toMe(m)).sort((a,b)=>b.ts-a.ts).slice(0,3);
+ const ts=r.tasks.filter(t=>t.cid===CSLUG).sort((a,b)=>(!!a.done)-(!!b.done)||a.due.localeCompare(b.due));
+ if(!ms.length&&!ts.length)return'';
+ const unread=ms.filter(m=>!(m.read||{})[CSLUG]).map(m=>m.id);
+ if(unread.length)setTimeout(()=>{const r2=RGget();r2.rund.forEach(m=>{if(unread.includes(m.id)){m.read=m.read||{};m.read[CSLUG]=Date.now()}});RGset(r2)},2500);
+ return `<div class="dsec">Von Helen Doron Nord</div><div class="g2 reg">
+  <div class="card"><h3>Rundschreiben</h3>${ms.length?ms.map(m=>`<div class="rgm${unread.includes(m.id)?' nu':''}" data-nid="rg${m.id}"><div class="row" style="gap:8px"><b>${esc(m.title)}</b><span class="sp"></span>${unread.includes(m.id)?'<span class="pill">neu</span>':''}<span class="small mut">${ago(m.ts)}</span></div><p class="small">${esc(m.text)}</p></div>`).join(''):'<p class="mut small">Keine Rundschreiben.</p>'}</div>
+  <div class="card"><h3>Aufgaben von der Region</h3>${ts.length?ts.map(t=>`<div class="rgt${t.done?' dn':''}" data-nid="rg${t.id}${t.done?'d':''}"><button class="rgc" data-rtask="${t.id}" aria-label="${t.done?'Wieder öffnen':'Als erledigt markieren'}">${t.done?I.check:''}</button><div class="sp"><b>${esc(t.title)}</b><div class="small mut">${t.done?'Erledigt':'Bis '+fd(parse(t.due))}</div></div></div>`).join(''):'<p class="mut small">Keine Aufgaben.</p>'}</div></div>`}
 /* ---------- Beispieldaten ---------- */
 function seed(){
  const now=Date.now();
@@ -558,7 +597,7 @@ function parentShell(tab,title,body){
 }
 function pStart(f){
  const kid=f.kids[0],c=course(kid.c),nx=nextDates(c,1)[0];
- const ms=D.msgs.filter(m=>forFam(m,f)).sort((a,b)=>b.ts-a.ts);
+ const ms=[...D.msgs.filter(m=>forFam(m,f)),...RGget().rund.filter(m=>m.aud==='eltern'&&toMe(m)).map(m=>({id:'rg'+m.id,ts:m.ts,text:m.text,type:'region'}))].sort((a,b)=>b.ts-a.ts);
  const rev=ms.find(m=>m.type==='review'&&!(f.revDone||[]).includes(m.id));
  let x=`<div class="card next"><div class="mut small">Nächste Stunde · ${esc(c.name)}</div><div class="big">${nx?fd(nx)+' · '+c.time:'nach den Ferien'}</div><div class="mut small">${esc(kid.n)} · ${esc(c.room)} · ${esc(c.teacher)}</div>
   ${(()=>{const ds=nx?ymd(nx):'',cn=nx&&isCan(c.id,ds),ab=nx&&absOf(f.id,kid.n,ds);
@@ -568,7 +607,7 @@ function pStart(f){
  if(nx&&isCan(c.id,ymd(nx)))x=x.replace('class="card next"','class="card next off"');
  if(rev)x+=`<div class="card rev" style="margin-top:12px"><h3>${esc(kid.n)} hat ihr Zeugnis!</h3><p class="small" style="margin:6px 0 12px">Hat es Ihnen bei uns gefallen? Erzählen Sie anderen Eltern davon. Das dauert eine Minute und hilft uns sehr.</p>
   <div class="row"><a class="btn sm" href="${esc(D.centre.review)}" target="_blank" rel="noopener" data-rev="${rev.id}">Bewertung bei Google schreiben</a><button class="btn gh sm" data-revno="${rev.id}">Später</button></div></div>`;
- x+=`<div class="sec">Infos vom Centre</div>`+(ms.filter(m=>m.type!=='review').map(m=>`<div class="card msg${m.type==='ausfall'?' aus':''}" data-nid="${m.id}"><div class="av"><img src="icon-192.png" alt=""></div><div><time>${ago(m.ts)}</time><p>${esc(m.text)}</p></div></div>`).join('')||'<div class="card empty">Noch keine Nachrichten</div>');
+ x+=`<div class="sec">Infos vom Centre</div>`+(ms.filter(m=>m.type!=='review').map(m=>`<div class="card msg${m.type==='ausfall'?' aus':''}" data-nid="${m.id}"><div class="av"><img src="icon-192.png" alt=""></div><div><time>${m.type==='region'?'Helen Doron Nord · ':''}${ago(m.ts)}</time><p>${esc(m.text)}</p></div></div>`).join('')||'<div class="card empty">Noch keine Nachrichten</div>');
  return x;
 }
 function pTermine(f){
@@ -728,6 +767,7 @@ function aUebersicht(){
    <span class="pill ${nlCan?'red':nlA?'ye':'ok'}" style="margin-top:10px">${nlCan?'Fällt aus':nlA?`${nlKids.length-nlA} von ${nlKids.length} da`:`alle ${nlKids.length} da`}</span></a>`:''}</section>
  <div class="dsec">Zu erledigen</div>
  ${todo.length?`<div class="todo">${todo.map(x=>`<a class="tdi" href="${x.go}" style="--c:${x.c}"><span class="tic">${x.i}</span><span class="tn">${x.n}</span><span class="tl">${x.l}</span><span class="tar">→</span></a>`).join('')}</div>`:`<div class="card alldone"><span class="ic2">${I.check}</span><b>Alles erledigt.</b><span class="mut small">Schönen Tag!</span></div>`}
+ ${regBlock()}
  <div class="dsec">Dieser Monat</div>
  <div class="k4">
   <div class="kc4 hi"><div><div class="kn">${tm.length}</div><div class="kl">Probestunden</div></div><span class="kic">${I.child}</span></div>
@@ -937,7 +977,7 @@ function setStatus(id,stt){
  save();render();
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-go],[data-act],[data-as],[data-x],[data-slot],[data-ics],[data-share],[data-copy],[data-close],[data-st],[data-tpl],[data-done],[data-del],[data-seat],[data-rw],[data-rev],[data-revno]');
+ const t=e.target.closest('[data-go],[data-act],[data-as],[data-x],[data-slot],[data-ics],[data-share],[data-copy],[data-close],[data-st],[data-tpl],[data-done],[data-del],[data-seat],[data-rw],[data-rev],[data-revno],[data-rtask]');
  if(!t)return;const ds=t.dataset;
  if(ds.close!==undefined&&(e.target===t||t.tagName==='BUTTON')){sheet='';render();return}
  if(ds.go){go(ds.go);return}
@@ -954,6 +994,7 @@ document.addEventListener('click',e=>{
  if(ds.tpl){$('#mtx').value=TPL[ds.tpl];return}
  if(ds.done){const i=D.inbox.find(x=>x.id===ds.done);if(i)i.done=true;save();render();return}
  if(ds.del){D.events=D.events.filter(x=>x.id!==ds.del);save();render();return}
+ if(ds.rtask){const r=RGget(),t=r.tasks.find(x=>x.id===ds.rtask);if(t)t.done=t.done?null:Date.now();RGset(r);render();if(t&&t.done)toast('Erledigt','Die Region sieht das sofort.');return}
  if(ds.seat){const [id,n]=ds.seat.split('|');const c=course(id);c.seats=Math.max(0,c.seats+ +n);save();render();return}
   const a=ds.act;
  if(a==='demo'){demoOpen=!demoOpen;render()}
@@ -1023,7 +1064,7 @@ function sync(){
  else if(!ae||!['INPUT','TEXTAREA','SELECT'].includes(ae.tagName))render();
 }
 bc&&(bc.onmessage=sync);
-window.addEventListener('storage',e=>{if(e.key===KEY)sync()});
+window.addEventListener('storage',e=>{if(e.key===KEY)sync();else if(e.key===RKEY){const ae=document.activeElement;if(!ae||!['INPUT','TEXTAREA','SELECT'].includes(ae.tagName))render()}});
 window.addEventListener('hashchange',()=>{sheet='';demoOpen=false;if(!location.hash.startsWith('#/e/')&&!location.hash.startsWith('#/probestunde'))bk.done=null;render();window.scrollTo(0,0)});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
