@@ -1,4 +1,4 @@
-const CACHE = 'lc-rahlstedt-' + '121210';
+const CACHE = 'lc-rahlstedt-' + '125499';
 const FILES = ['./', './index.html', './logo.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -7,6 +7,8 @@
 <title>Helen Doron Nord · Regionsportal</title>
 <meta name="theme-color" content="#1fc0fd">
 <link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -374,6 +376,7 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 .reg h3{margin-bottom:6px}.rgt{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rgt:last-child{border-bottom:0}
 .rgc{width:28px;height:28px;border-radius:9px;border:2px solid var(--cy3);background:#fff;display:grid;place-items:center;flex:none;color:#fff;padding:0;transition:background .2s}.rgc svg{width:16px;height:16px}.rgc:hover{border-color:var(--bl)}
 .rgt.dn .rgc{background:var(--ok);border-color:var(--ok)}.rgt.dn b{text-decoration:line-through;color:var(--mut)}
+.viareg{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#efe9ff,#fff);border:1.5px solid #c9b8ff;border-radius:16px;padding:10px 14px;margin-bottom:16px;font-size:14px;animation:fadeIn .4s both}
 
 /* ---------- Regionsportal ---------- */
 .demo-note{display:flex;gap:10px;align-items:center;background:#fff6a8;color:#5b4f00;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:800;margin-bottom:14px}
@@ -456,7 +459,8 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 .lands input{width:auto}.lands i{width:12px;height:12px;border-radius:4px}
 .ferl{display:grid;gap:8px}.ferl div{display:flex;gap:10px;align-items:center;font-size:14px}.ferl i{width:12px;height:12px;border-radius:4px;flex:none}.ferl b{min-width:150px}
 .ov{position:fixed;inset:0;background:rgba(16,35,58,.45);display:grid;place-items:center;z-index:40;padding:16px}
-.modal{background:var(--bg);border-radius:24px;width:min(860px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 70px -20px rgba(16,35,58,.6);animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.modal{background:var(--bg);border-radius:24px;width:min(860px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 70px -20px rgba(16,35,58,.6)}
+.modal.anim{animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}.ov{animation:fadeIn2 .25s both}
 @keyframes pop{from{transform:translateY(20px) scale(.97);opacity:0}}
 .mh{display:flex;gap:14px;align-items:center;margin-bottom:14px}.mh h2{font-size:24px;font-weight:900}
 .xbtn{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:22px;line-height:1;flex:none}
@@ -473,6 +477,61 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:1100px){.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.side .reg{display:none}.side{justify-content:flex-start;overflow-x:auto}.side a{flex:0 0 auto;min-width:68px}.lvl{grid-template-columns:1fr}.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.urow{grid-template-columns:1fr 54px}.urow .ubar{grid-column:1/-1;grid-row:2}.urow .pills{display:none}.mc2{min-height:70px}.evc{font-size:10px}.lg3{grid-template-columns:1fr}}
+
+/* Karte */
+.map{height:440px;border-radius:16px;margin-top:12px;overflow:hidden;z-index:0;background:#eaf3fa}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--mut)}.mleg span{display:flex;align-items:center;gap:6px}
+.appdot{width:12px;height:12px;border-radius:50%;border:3px solid #0063e3;background:#fff;display:inline-block}
+.hdpin{background:none;border:0}
+.leaflet-tile-pane{filter:saturate(.55) brightness(1.04) contrast(.95)}
+.mz{display:flex;gap:6px}.mz .chip{padding:4px 12px;font-size:13px}
+.pn{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#12a150;border:3px solid #fff;box-shadow:0 8px 16px -6px rgba(16,35,58,.6);display:grid;place-items:center;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both;transition:filter .2s}
+.pn span{transform:rotate(45deg);color:#fff;font-weight:900;font-size:11px;line-height:1}
+.pn.y{background:#f5b301}.pn.r{background:#e5484d}
+.pn.app{box-shadow:0 0 0 3px #0063e3,0 8px 16px -6px rgba(16,35,58,.6)}
+.pn.r:after{content:"";position:absolute;inset:-7px;border-radius:inherit;border:2px solid #e5484d;animation:ping 1.8s ease-out 1.5s infinite}
+.hdpin:hover .pn{filter:brightness(1.1)}
+@keyframes drop{from{transform:translateY(-60px) rotate(-45deg);opacity:0}to{transform:rotate(-45deg);opacity:1}}
+@keyframes ping{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.6)}}
+.hdpop .leaflet-popup-content-wrapper{border-radius:18px;box-shadow:0 18px 40px -14px rgba(16,35,58,.5)}
+.hdpop .leaflet-popup-content{margin:14px 16px;font:14px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px}.pk div{background:#f3f8fc;border-radius:10px;padding:6px 8px}.pk b{display:block;font-size:16px}.pk span{font-size:11px;color:var(--mut);font-weight:700}
+.pb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pb .btn{min-height:34px;padding:6px 10px;font-size:13px}
+.leaflet-container a.btn{color:inherit}.leaflet-container a.btn.gh{color:var(--ink)}
+/* Kalender */
+.fchip{display:block;width:100%;font:inherit;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;margin:1px 0;background:color-mix(in srgb,var(--c) 16%,#fff);color:color-mix(in srgb,var(--c) 75%,#10233a);border:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fchip.fr{--c:#e8590c;cursor:pointer}
+.fbars{display:flex;gap:2px;margin:1px 0 3px}.fbars i{flex:1;height:4px;border-radius:2px}
+.agi{display:flex;gap:10px;width:100%;border:0;background:none;text-align:left;padding:7px 0 7px 10px;border-left:3px solid var(--c);margin:5px 0;font:inherit;font-size:14px;cursor:pointer;border-radius:0 8px 8px 0;transition:background .15s}.agi:hover{background:#f3f8fc}.agi b{min-width:84px}
+.seg2{display:flex;gap:8px;flex-wrap:wrap}.seg2 label{margin:0;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px;cursor:pointer;background:#fff}.seg2 input{width:auto}.seg2 label:has(input:checked){border-color:var(--bl);background:var(--cy2);color:var(--bl)}
+.cp2{border-left:5px solid var(--c);margin-bottom:12px;animation:rise .35s both}
+.evr{animation:evin .5s both}@keyframes evin{from{opacity:0;transform:translateY(8px) scale(.96)}}
+/* Ebenen */
+.flow{display:grid;max-width:780px;margin:16px auto 0}
+.lv.mid{border:1.5px solid var(--cy);background:linear-gradient(135deg,#e3f6ff,#fff)}
+.fa{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 0;font-size:12.5px;font-weight:800;color:var(--mut)}
+.fa div{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center}
+.dn2,.up2{width:4px;height:38px;border-radius:2px;flex:none;background-image:repeating-linear-gradient(180deg,var(--bl) 0 6px,transparent 6px 12px);background-size:4px 12px;animation:flowd .7s linear infinite}
+.up2{background-image:repeating-linear-gradient(180deg,var(--ok) 0 6px,transparent 6px 12px);animation-direction:reverse}
+@keyframes flowd{to{background-position:0 12px}}
+#root.enter .flow>*{animation:rise .5s both}#root.enter .flow>*:nth-child(2){animation-delay:.12s}#root.enter .flow>*:nth-child(3){animation-delay:.24s}#root.enter .flow>*:nth-child(4){animation-delay:.36s}#root.enter .flow>*:nth-child(5){animation-delay:.48s}
+/* Bewegung */
+.ubar i,.hb .tr i{transform-origin:left center}
+#root.enter .ubar i,#root.enter .hb .tr i,.modal.anim .hb .tr i{animation:grow 1.2s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes grow{from{transform:scaleX(0)}}
+#root.enter .ldraw{stroke-dasharray:1;animation:draw 1.8s ease-out .2s both}@keyframes draw{from{stroke-dashoffset:1}}
+#root.enter .larea{animation:fadeIn2 1.2s .8s both}@keyframes fadeIn2{from{opacity:0}}
+#root.enter .ldot{animation:pop2 .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop2{from{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center}}
+#root.enter .ring circle+circle,.modal.anim .ring circle+circle{animation:ringin 1.4s cubic-bezier(.2,.8,.2,1) .2s both}@keyframes ringin{from{stroke-dasharray:0 999}}
+#root.enter .tbl tbody tr,#root.enter .urow,#root.enter .atti,#root.enter .mc{animation:rise .45s both}
+.amp.r{animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out .8s 2}@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+.new{animation:flash 1.8s ease-out}@keyframes flash{0%{background:#fff6a8;box-shadow:0 0 0 6px #fff6a8}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.kc4{transition:transform .2s,box-shadow .2s}.kc4:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(16,35,58,.45)}
+.dhero:before{animation:float 9s ease-in-out infinite}.dhero:after{animation:float 12s ease-in-out infinite reverse}@keyframes float{50%{transform:translate(-18px,14px)}}
+body.leaving #root{animation:leave .35s both}@keyframes leave{to{opacity:0;transform:scale(.985)}}
+.login .card{animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{.side,.mtop,.noprint,.demo-note{display:none!important}.adm{display:block}.amain{max-width:none;padding:0}.rep{border:0;padding:0}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){#root.enter .amain>*,.modal{animation:none}}
 </style>
@@ -485,7 +544,7 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const DAY=864e5,PIN='2027',SK='hd-region-sess';
+const DAY=864e5,PIN='1985',SK='hd-region-sess';
 const WT=['So','Mo','Di','Mi','Do','Fr','Sa'],WTL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const MOL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],MO=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -521,28 +580,43 @@ I.task='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 I.build='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg>';
 I.gauge='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg>';
 /*REGSEED-START*/
-const RKEY='hd-nord-region-v1';
+const RKEY='hd-nord-region-v2';
+const RG_HH=['rahlstedt','bergstedt','blankenese','duvenstedt','eimsbuettel','lokstedt'],RG_SH=['ahrensburg','elmshorn','norderstedt','pinneberg','wentorf'];
+function regBase(){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);return new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7))}
+function rd(o){const b=regBase();return ymd(new Date(b.getFullYear(),b.getMonth(),b.getDate()+o))}
 function regSeed(){const now=Date.now(),H=36e5,DD=864e5;
- return {ver:1,mail:true,
+ return {ver:2,mail:true,
  rund:[
   {id:'r1',ts:now-DD-3*H,to:'alle',aud:'leitung',title:'Neue Liedkarten für Englisch Kids',text:'Liebe Centre-Leitungen, die neuen Liedkarten für Englisch Kids sind da. Bitte melden Sie bis Freitag, wie viele Sets Sie brauchen. Viele Grüße, Richard',read:{rahlstedt:now-DD,bergstedt:now-DD+2*H,blankenese:now-20*H,eimsbuettel:now-22*H,lokstedt:now-18*H,ahrensburg:now-DD+H,pinneberg:now-12*H,tostedt:now-10*H,verden:now-9*H,bremen:now-8*H}},
-  {id:'r2',ts:now-4*DD,to:['ahrensburg','elmshorn','norderstedt','pinneberg','wentorf'],aud:'leitung',title:'Weihnachtsferien Schleswig-Holstein',text:'Kurze Erinnerung: In Schleswig-Holstein sind vom 21.12. bis 06.01. Ferien. Tragen Sie die Ferien bitte im Kalender Ihrer App ein, dann sehen die Eltern sie automatisch.',read:{ahrensburg:now-4*DD+H,elmshorn:now-3*DD,pinneberg:now-4*DD+3*H,wentorf:now-4*DD+2*H}},
+  {id:'r2',ts:now-4*DD,to:RG_SH,aud:'leitung',title:'Weihnachtsferien Schleswig-Holstein',text:'Kurze Erinnerung: In Schleswig-Holstein sind vom 21.12. bis 06.01. Ferien. Tragen Sie die Ferien bitte im Kalender Ihrer App ein, dann sehen die Eltern sie automatisch.',read:{ahrensburg:now-4*DD+H,elmshorn:now-3*DD,pinneberg:now-4*DD+3*H,wentorf:now-4*DD+2*H}},
   {id:'r3',ts:now-6*DD,to:'alle',aud:'eltern',title:'Schöne Feiertage',text:'Helen Doron English Nord wünscht allen Familien eine schöne Adventszeit! Danke, dass Ihre Kinder bei uns Englisch lernen.',read:{}}],
  tasks:[
-  {id:'t1',ts:now-3*DD,cid:'norderstedt',title:'Fotos vom Weihnachtsfest für Instagram schicken',due:'2026-12-18',done:null},
-  {id:'t2',ts:now-5*DD,cid:'rahlstedt',title:'Zeugnisse für Januar vorbereiten',due:'2027-01-15',done:null},
-  {id:'t3',ts:now-2*DD,cid:'wentorf',title:'Foto vom Eingang für das Google-Profil hochladen',due:'2026-12-20',done:null},
-  {id:'t4',ts:now-8*DD,cid:'eimsbuettel',title:'Neuen Kurs Englisch Kids planen (Warteliste)',due:'2026-12-16',done:now-DD},
-  {id:'t5',ts:now-6*DD,cid:'grimmen',title:'Probestunden-Aktion für Januar vorbereiten',due:'2026-12-11',done:null},
-  {id:'t6',ts:now-9*DD,cid:'verden',title:'Bewertungsbitte nach den Zeugnissen senden',due:'2026-12-10',done:null},
-  {id:'t7',ts:now-7*DD,cid:'blankenese',title:'Ferien im App-Kalender eintragen',due:'2026-12-15',done:now-2*DD}],
+  {id:'t1',ts:now-3*DD,cid:'norderstedt',title:'Fotos vom Weihnachtsfest für Instagram schicken',due:rd(4),done:null},
+  {id:'t2',ts:now-5*DD,cid:'rahlstedt',title:'Zeugnisse für Januar vorbereiten',due:rd(32),done:null},
+  {id:'t3',ts:now-2*DD,cid:'wentorf',title:'Foto vom Eingang für das Google-Profil hochladen',due:rd(3),done:null},
+  {id:'t4',ts:now-8*DD,cid:'eimsbuettel',title:'Neuen Kurs Englisch Kids planen (Warteliste)',due:rd(1),done:now-DD},
+  {id:'t5',ts:now-6*DD,cid:'grimmen',title:'Probestunden-Aktion für Januar vorbereiten',due:rd(-4),done:null},
+  {id:'t6',ts:now-9*DD,cid:'verden',title:'Bewertungsbitte nach den Zeugnissen senden',due:rd(-5),done:null},
+  {id:'t7',ts:now-7*DD,cid:'blankenese',title:'Ferien im App-Kalender eintragen',due:rd(2),done:now-2*DD}],
  events:[
-  {id:'e1',date:'2027-01-13',title:'Regionstreffen Centre-Leitungen (online)'},
-  {id:'e2',date:'2027-01-23',title:'Fortbildung neue Lehrkräfte, Hamburg'},
-  {id:'e3',date:'2027-03-06',title:'Tag der offenen Tür in allen Centres'}]}}
+  {id:'e1',date:rd(-5),time:'10:00',dur:90,type:'besuch',cid:'norderstedt',title:'Besuch Norderstedt',note:'Rundgang und Kursplanung 2027',aud:'leitung',to:['norderstedt']},
+  {id:'e2',date:rd(-3),time:'09:30',dur:60,type:'treffen',title:'Telefonrunde Leitungen Schleswig-Holstein',note:'Themen: Ferien, Probestunden im Januar',aud:'leitung',to:RG_SH},
+  {id:'e3',date:rd(0),time:'08:30',dur:60,type:'treffen',title:'Telefonrunde Leitungen Hamburg',note:'Themen: Ferien, Liedkarten, Januar-Aktion',aud:'leitung',to:RG_HH},
+  {id:'e4',date:rd(0),time:'12:30',dur:90,type:'besuch',cid:'rahlstedt',title:'Besuch Hamburg-Rahlstedt',note:'Jahresplanung 2027 mit Heidi',aud:'leitung',to:['rahlstedt']},
+  {id:'e5',date:rd(1),time:'10:00',dur:120,type:'besuch',cid:'eimsbuettel',title:'Besuch Hamburg-Eimsbüttel',note:'Neuer Kurs Englisch Kids wegen Warteliste',aud:'leitung',to:['eimsbuettel']},
+  {id:'e6',date:rd(1),time:'16:00',dur:45,type:'intern',title:'Telefonat mit der Zentrale',note:'Quartalszahlen Nord',aud:'intern',to:[]},
+  {id:'e7',date:rd(2),time:'10:00',dur:90,type:'fortbildung',title:'Online-Schulung: Eltern-App für Leitungen',note:'Für alle Centre-Leitungen. Den Link gibt es per Rundschreiben.',aud:'leitung',to:'alle'},
+  {id:'e8',date:rd(3),time:'11:00',dur:90,type:'besuch',cid:'wentorf',title:'Besuch Wentorf',note:'Google-Profil und Fotos mit Amie',aud:'leitung',to:['wentorf']},
+  {id:'e9',date:rd(3),time:'15:30',dur:120,type:'centre',cid:'blankenese',title:'Weihnachtsfeier Blankenese',note:'Termin des Centres',aud:'intern',to:[]},
+  {id:'e10',date:rd(4),time:'08:30',dur:60,type:'intern',title:'Wochenbericht durchgehen',aud:'intern',to:[]},
+  {id:'e11',date:rd(5),time:'10:00',dur:180,type:'centre',cid:'ahrensburg',title:'Probestunden-Samstag Ahrensburg',note:'Termin des Centres',aud:'intern',to:[]},
+  {id:'e12',date:rd(30),time:'10:00',dur:120,type:'treffen',title:'Regionstreffen Centre-Leitungen (online)',aud:'leitung',to:'alle'},
+  {id:'e13',date:rd(37),time:'11:00',dur:120,type:'besuch',cid:'grimmen',title:'Besuch Grimmen',aud:'leitung',to:['grimmen']},
+  {id:'e14',date:rd(40),time:'10:00',dur:360,type:'fortbildung',title:'Fortbildung neue Lehrkräfte, Hamburg',aud:'leitung',to:'alle'},
+  {id:'e15',date:rd(82),time:'10:00',dur:300,type:'treffen',title:'Tag der offenen Tür in allen Centres',note:'Kommen Sie vorbei und bringen Sie Freunde mit!',aud:'eltern',to:'alle'}]}}
 function RG(){try{return JSON.parse(localStorage.getItem(RKEY))}catch(e){return null}}
 function RGset(r){try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}}
-function RGget(){let r=RG();if(!r||!r.ver){r=regSeed();RGset(r)}return r}
+function RGget(){let r=RG();if(!r||r.ver!==2){r=regSeed();RGset(r)}return r}
 /*REGSEED-END*/
 
 /* ---------- Centres der Region (Zahlen = Beispielwerte) ---------- */
@@ -570,6 +644,7 @@ function rnd(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))>>>0;re
 const OVR={ // feste Auffälligkeiten, damit die Ampel etwas zu zeigen hat
  eimsbuettel:{util:.98,grow:.14},grimmen:{conv:.32,probeTrend:-.3,grow:-.06},verden:{chatH:30},buxtehude:{util:.52,app:.45},duvenstedt:{probeTrend:-.22,grow:-.03},rahlstedt:{gR:4.6,gN:40}};
 const CT=['Babys','Minis','Kids','Vorschule','Schulkinder','Teens'];
+const GEO={"rahlstedt": [53.6015, 10.156], "bergstedt": [53.67, 10.127], "blankenese": [53.565, 9.805], "duvenstedt": [53.705, 10.1], "eimsbuettel": [53.575, 9.955], "lokstedt": [53.605, 9.96], "ahrensburg": [53.675, 10.24], "elmshorn": [53.753, 9.653], "norderstedt": [53.695, 10.005], "pinneberg": [53.66, 9.8], "wentorf": [53.494, 10.253], "buxtehude": [53.477, 9.7], "tostedt": [53.283, 9.713], "verden": [52.923, 9.235], "bremen": [53.06, 8.865], "grimmen": [54.11, 13.04]};
 const C=BASE.map(([id,name,land,lead,kids,demo])=>{const r=rnd(id),o=OVR[id]||{};
  const g=o.grow??(-.04+r()*.2),trend=[...Array(6)].map((_,i)=>Math.round(kids*(1-g*(5-i)/5+(r()-.5)*.025)));trend[5]=kids;
  const probeM=Math.max(3,Math.round(kids*(0.07+r()*.04))),pt=o.probeTrend??(r()-.4)*.3;
@@ -578,7 +653,7 @@ const C=BASE.map(([id,name,land,lead,kids,demo])=>{const r=rnd(id),o=OVR[id]||{}
  const nCourses=Math.max(3,Math.round(kids/7.5)),util=o.util??(.64+r()*.3);
  const courses=[...Array(nCourses)].map((_,i)=>{const cap=8,u=Math.max(.3,Math.min(1,util+(r()-.5)*.5));return{n:'Englisch '+CT[i%6]+(i>=6?' '+(Math.floor(i/6)+1):''),cap,f:Math.round(cap*u)}});
  const abmW=Math.round(kids*(.03+r()*.04)),ausfW=r()<.25?1:0;
- return{id,name,land,lead,kids,demo,trend,probeM,probeW,probeWp,anmM,anmW,conv:anmM/probeM,util,courses,abmW,ausfW,
+ return{id,name,land,lead,kids,demo,lat:GEO[id][0],lng:GEO[id][1],trend,probeM,probeW,probeWp,anmM,anmW,conv:anmM/probeM,util,courses,abmW,ausfW,
   gR:o.gR??Math.round((4.4+r()*.6)*10)/10,gN:o.gN??Math.round(kids/7+r()*10),app:o.app??(.6+r()*.35),chatH:o.chatH??Math.round(1+r()*10)}});
 const cById=id=>C.find(c=>c.id===id);
 function live(c){const k=LIVEKEY[c.id];if(!k)return null;let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(e){}if(!d)return null;
@@ -598,7 +673,7 @@ function ampel(c,R){const why=[];let lv=0;const L=live(c);
 
 /* ---------- Zustand ---------- */
 const sess={get(){try{return JSON.parse(sessionStorage.getItem(SK))||{}}catch(e){return{}}},set(v){try{sessionStorage.setItem(SK,JSON.stringify(v))}catch(e){}}};
-let ui={land:'alle',sort:'kids',dir:-1,rep:'woche',cal:null,detail:null,rcpt:'alle',calLands:Object.keys(LANDS)};
+let ui={land:'alle',sort:'kids',dir:-1,rep:'woche',calRef:null,calMode:'woche',calSel:null,detail:null,rcpt:'alle',calLands:Object.keys(LANDS)};
 const go=h=>{location.hash=h};
 function toast(t,s){$('#tt').textContent=t;$('#ts').textContent=s;const el=$('#toast');el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200)}
 function simReads(R){const now=Date.now();let ch=false;R.rund.forEach(m=>{(m.sched||[]).forEach(([cid,ts])=>{if(ts<=now&&!(m.read||{})[cid]){m.read=m.read||{};m.read[cid]=ts;ch=true}})});if(ch)RGset(R)}
@@ -614,16 +689,36 @@ function shell(tab,body){const R=RGget(),late=R.tasks.filter(t=>!t.done&&parse(t
 function dl(v,suf=' %'){const c=v>0?'pos':v<0?'neg':'eq';return `<span class="kd ${c}">${v>0?'+':''}${v}${suf}</span>`}
 function dd(v,suf=' %'){const c=v>0?'pos':v<0?'neg':'eq';return `<span class="dlt ${c}">${v>0?'▲ +':v<0?'▼ ':'± '}${v}${suf}</span>`}
 function spark(arr,w=120,h=34,col='#0063e3'){const mx=Math.max(...arr),mn=Math.min(...arr),sp=mx-mn||1;const pts=arr.map((v,i)=>[i/(arr.length-1)*(w-6)+3,h-4-(v-mn)/sp*(h-8)]);
- return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.5" fill="${col}" stroke="#fff" stroke-width="2"/></svg>`}
+ return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline class="ldraw" pathLength="1" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.5" fill="${col}" stroke="#fff" stroke-width="2"/></svg>`}
 function lineChart(arr,labels,w=560,h=200){const mx=Math.max(...arr)*1.04,mn=Math.min(...arr)*.96,sp=mx-mn||1,L=44,B=28,T=12;
  const X=i=>L+i/(arr.length-1)*(w-L-14),Y=v=>T+(1-(v-mn)/sp)*(h-T-B);const ticks=[0,1,2,3].map(i=>mn+sp*i/3);
  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Kinder in der Region, letzte 6 Monate">
  ${ticks.map(t=>`<line x1="${L}" x2="${w-10}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eef3f8"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="#5f6f82">${nf(Math.round(t))}</text>`).join('')}
- <path d="M${arr.map((v,i)=>X(i)+','+Y(v)).join(' L')} L${X(arr.length-1)},${h-B} L${X(0)},${h-B}Z" fill="#1fc0fd" opacity=".12"/>
- <polyline points="${arr.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#0063e3" stroke-width="2.5" stroke-linejoin="round"/>
- ${arr.map((v,i)=>`<g><circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="#0063e3" stroke="#fff" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(v)}" r="16" fill="transparent"><title>${labels[i]}: ${nf(v)} Kinder</title></circle><text x="${X(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="#5f6f82">${labels[i]}</text></g>`).join('')}
+ <path class="larea" d="M${arr.map((v,i)=>X(i)+','+Y(v)).join(' L')} L${X(arr.length-1)},${h-B} L${X(0)},${h-B}Z" fill="#1fc0fd" opacity=".12"/>
+ <polyline class="ldraw" pathLength="1" points="${arr.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#0063e3" stroke-width="2.5" stroke-linejoin="round"/>
+ ${arr.map((v,i)=>`<g><circle class="ldot" style="animation-delay:${.2+i*.2}s" cx="${X(i)}" cy="${Y(v)}" r="5" fill="#0063e3" stroke="#fff" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(v)}" r="16" fill="transparent"><title>${labels[i]}: ${nf(v)} Kinder</title></circle><text x="${X(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="#5f6f82">${labels[i]}</text></g>`).join('')}
  <text x="${X(arr.length-1)-8}" y="${Y(arr.at(-1))-12}" text-anchor="end" font-size="13" font-weight="800" fill="#10233a">${nf(arr.at(-1))}</text></svg>`}
 const monLabels=()=>{const n=new Date();return[...Array(6)].map((_,i)=>MO[(n.getMonth()-5+i+12)%12])};
+
+const GLOGO='<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const gUrl=c=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Helen Doron English '+c.name.replace('Hamburg-','Hamburg ').replace('/',' '));
+function enterCentre(id){const c=cById(id);if(!c||c.demo===undefined)return;try{sessionStorage.setItem(id==='norderstedt'?'lc-sess':'lc-sess-'+id,JSON.stringify({role:'leitung',via:'region'}))}catch(e){}
+ document.body.classList.add('leaving');setTimeout(()=>{location.href='../'+c.demo+'leitung.html#/leitung/uebersicht'},350)}
+let MAP=null,MAPEL=null;
+function popHtml(c){const a=ampel(c,RGget());return `<div class="pop"><div class="row" style="gap:8px;flex-wrap:nowrap"><i class="amp ${a.lv}"></i><b style="font-size:15px">${esc(c.name)}</b></div><div class="small mut">${LANDS[c.land].n}${c.lead?' · '+esc(c.lead):''}</div>
+ <div class="pk"><div><b>${c.kids}</b><span>Kinder</span></div><div><b>${Math.round(c.util*100)} %</b><span>Auslastung</span></div><div><b>${c.gR.toFixed(1).replace('.',',')} ★</b><span>${c.gN} Bew.</span></div></div>
+ ${a.why.length?`<div class="small" style="margin:6px 0 2px;color:${a.lv==='r'?'#a3262a':'#6b5d00'};font-weight:700">${esc(a.why[0][1])}</div>`:'<div class="small" style="margin:6px 0 2px;color:#0b6b35;font-weight:700">Alles im grünen Bereich</div>'}
+ <div class="pb"><a class="btn gh sm" href="${gUrl(c)}" target="_blank" rel="noopener">${GLOGO} Google-Profil</a><button class="btn lt sm" data-det="${c.id}">Details</button>${c.demo!==undefined?`<button class="btn sm" data-enter="${c.id}">In Centre wechseln →</button>`:''}</div></div>`}
+function initMap(){const ph=$('#map');if(!ph)return;
+ if(MAP&&MAPEL){if(ph!==MAPEL){ph.replaceWith(MAPEL);setTimeout(()=>MAP.invalidateSize(),0)}return}
+ if(!window.L){ph.innerHTML='<div class="empty">Karte wird geladen …</div>';setTimeout(()=>{if(!MAP&&window.L&&$('#map')){$('#map').innerHTML='';initMap()}},800);return}
+ MAPEL=ph;MAP=L.map(ph,{scrollWheelZoom:false});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap-Mitwirkende',maxZoom:18}).addTo(MAP);
+ const R=RGget(),pts=[];
+ C.forEach((c,i)=>{const a=ampel(c,R),ic=L.divIcon({className:'hdpin',html:`<div class="pn ${a.lv}${c.demo!==undefined?' app':''}" style="animation-delay:${300+i*70}ms"><span>${c.kids}</span></div>`,iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36]});
+  L.marker([c.lat,c.lng],{icon:ic,title:c.name,riseOnHover:true}).addTo(MAP).bindPopup(()=>popHtml(c),{minWidth:280,maxWidth:310,className:'hdpop'});pts.push([c.lat,c.lng])});
+ MAP.fitBounds(pts,{padding:[28,28]});MAP._pts=pts;
+ MAP.on('popupopen',e=>{e.popup.getElement().querySelectorAll('[data-det],[data-enter]').forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();if(b.dataset.det){ui.detail=b.dataset.det;render()}else enterCentre(b.dataset.enter)}))})}
 
 /* ---------- Seiten ---------- */
 function vUebersicht(){const R=RGget(),now=new Date();
@@ -633,21 +728,23 @@ function vUebersicht(){const R=RGget(),now=new Date();
  const att=A.filter(a=>a.lv!=='g').sort((a,b)=>(b.lv==='r')-(a.lv==='r'));
  const lastR=R.rund.slice().sort((a,b)=>b.ts-a.ts)[0];
  const top=C.slice().sort((a,b)=>pc(b.trend[5],b.trend[0])-pc(a.trend[5],a.trend[0])).slice(0,5);
- return `<section class="dhero"><div class="dh1"><div class="small dd">${WTL[now.getDay()]}, ${now.getDate()}. ${MOL[now.getMonth()]}</div><h1>Guten Tag, Richard 👋</h1>
+ return `<section class="dhero"><div class="dh1"><div class="small dd">${WTL[now.getDay()]}, ${now.getDate()}. ${MOL[now.getMonth()]}</div><h1>Guten Tag, Richard <span class="wave">👋</span></h1>
   <p><b>${C.length} Centres</b> in 5 Bundesländern · <b>${cnt.g}</b> laufen rund, <b>${cnt.y+cnt.r}</b> brauchen einen Blick</p></div>
   <div class="dnext" style="cursor:default"><div class="small" style="font-weight:800;opacity:.75">Ampel der Region</div>
    <div class="row" style="gap:14px;margin-top:8px;font-weight:900;font-size:22px"><span class="row" style="gap:6px"><i class="amp g"></i>${cnt.g}</span><span class="row" style="gap:6px"><i class="amp y"></i>${cnt.y}</span><span class="row" style="gap:6px"><i class="amp r"></i>${cnt.r}</span></div>
    <div class="small" style="opacity:.8;margin-top:6px">grün · gelb · rot</div></div></section>
  <div class="dsec">Region auf einen Blick</div>
  <div class="k5">
-  <div class="kc4 hi"><div class="kn">${nf(kids)}</div><div class="kl">Kinder in der Region</div>${dl(pc(kids,kidsP))}</div>
-  <div class="kc4"><div class="kn">${pr}</div><div class="kl">Probestunden im Monat</div></div>
-  <div class="kc4"><div class="kn">${Math.round(an/pr*100)}<small> %</small></div><div class="kl">werden zur Anmeldung</div></div>
-  <div class="kc4"><div class="kn">${util}<small> %</small></div><div class="kl">Kurse ausgelastet</div></div>
-  <div class="kc4"><div class="kn">${gAvg}<small> ★</small></div><div class="kl">Google im Schnitt</div></div></div>
+  <div class="kc4 hi"><div class="kn" data-cu="${kids}">${nf(kids)}</div><div class="kl">Kinder in der Region</div>${dl(pc(kids,kidsP))}</div>
+  <div class="kc4"><div class="kn" data-cu="${pr}">${pr}</div><div class="kl">Probestunden im Monat</div></div>
+  <div class="kc4"><div class="kn"><span data-cu="${Math.round(an/pr*100)}">${Math.round(an/pr*100)}</span><small> %</small></div><div class="kl">werden zur Anmeldung</div></div>
+  <div class="kc4"><div class="kn"><span data-cu="${util}">${util}</span><small> %</small></div><div class="kl">Kurse ausgelastet</div></div>
+  <div class="kc4"><div class="kn"><span data-cu="${gAvg.replace(',','.')}" data-dec="1">${gAvg}</span><small> ★</small></div><div class="kl">Google im Schnitt</div></div></div>
+ <div class="card mapc" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:center"><div><h3>Standorte der Region</h3><p class="small mut" style="margin:2px 0 0">Pin anklicken: Kennzahlen, Google-Profil und Wechsel ins Centre</p></div>
+   <div class="mleg"><span class="mz"><button class="chip on" data-mz="all">Ganze Region</button><button class="chip" data-mz="hh">Hamburg und Umland</button></span><span><i class="amp g"></i>läuft rund</span><span><i class="amp y"></i>Blick lohnt</span><span><i class="amp r"></i>handeln</span><span><i class="appdot"></i>App aktiv</span></div></div><div id="map" class="map"></div></div>
  <div class="g2" style="margin-top:14px">
   <div class="card"><h3>Braucht Ihre Aufmerksamkeit</h3><p class="mut small" style="margin:2px 0 12px">Automatisch erkannt, sortiert nach Wichtigkeit</p>
-   <div class="att">${att.slice(0,5).map(a=>`<button class="atti" data-det="${a.c.id}"><i class="amp ${a.lv}"></i><div><b>${esc(a.c.name)}</b><span>${a.why.map(w=>esc(w[1])).join(' · ')}</span></div></button>`).join('')||'<p class="mut">Alles im grünen Bereich.</p>'}</div>
+   <div class="att">${att.slice(0,5).map((a,i)=>`<button class="atti" style="animation-delay:${200+i*70}ms" data-det="${a.c.id}"><i class="amp ${a.lv}"></i><div><b>${esc(a.c.name)}</b><span>${a.why.map(w=>esc(w[1])).join(' · ')}</span></div></button>`).join('')||'<p class="mut">Alles im grünen Bereich.</p>'}</div>
    ${att.length>5?`<a class="small" href="#/centres" style="font-weight:800;display:inline-block;margin-top:10px">Alle ${att.length} ansehen →</a>`:''}</div>
   <div class="card"><div class="row" style="justify-content:space-between"><h3>Kinder in der Region</h3><span class="small mut">letzte 6 Monate</span></div>
    ${lineChart(C[0].trend.map((_,i)=>C.reduce((x,c)=>x+c.trend[i],0)),monLabels())}
@@ -670,7 +767,7 @@ function vCentres(){const R=RGget();let L=C.filter(c=>ui.land==='alle'||c.land==
  return `<h1>Centres</h1><p class="mut">Alle ${C.length} Centres der Region. Ein Klick öffnet die Details.</p>
  <div class="chips">${['alle',...Object.keys(LANDS)].map(k=>`<button class="chip ${ui.land===k?'on':''}" data-land="${k}">${k==='alle'?'Alle':LANDS[k].n} <span style="opacity:.6">${k==='alle'?C.length:C.filter(c=>c.land===k).length}</span></button>`).join('')}</div>
  <div class="card twrap"><table class="tbl"><thead><tr>${th('amp','')}${th('name','Centre')}${th('kids','Kinder','r')}${th('trend','6 Monate','r')}${th('probe','Probest./Monat','r')}${th('conv','Anmeldequote','r')}${th('util','Auslastung')}${th('g','Google','r')}</tr></thead><tbody>
- ${L.map(({c,a})=>`<tr data-det="${c.id}"><td><i class="amp ${a.lv}" title="${esc(a.why.map(w=>w[1]).join(', ')||'Alles gut')}"></i></td><td><div class="cn">${esc(c.name)}${c.demo!==undefined?'<span class="pill ok">App aktiv</span>':''}</div><div class="cl">${LANDS[c.land].n}${c.lead?' · '+esc(c.lead):''}</div></td>
+ ${L.map(({c,a},i)=>`<tr data-det="${c.id}" style="animation-delay:${i*35}ms"><td><i class="amp ${a.lv}" title="${esc(a.why.map(w=>w[1]).join(', ')||'Alles gut')}"></i></td><td><div class="cn">${esc(c.name)}${c.demo!==undefined?'<span class="pill ok">App aktiv</span>':''}</div><div class="cl">${LANDS[c.land].n}${c.lead?' · '+esc(c.lead):''}</div></td>
   <td class="r"><b>${nf(c.kids)}</b></td><td class="r">${spark(c.trend,70,24)}<br>${dd(pc(c.trend[5],c.trend[0]))}</td><td class="r">${c.probeM}</td><td class="r">${Math.round(c.conv*100)} %</td>
   <td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="ubar" style="flex:1"><i class="${c.util>.95?'full':c.util<.6?'low':''}" style="width:${Math.round(c.util*100)}%"></i></div><span class="small" style="font-weight:800">${Math.round(c.util*100)} %</span></div></td>
   <td class="r">${c.gR.toFixed(1).replace('.',',')} ★ <span class="cl">(${c.gN})</span></td></tr>`).join('')}</tbody></table></div>`}
@@ -686,7 +783,7 @@ function detail(id){const c=cById(id),R=RGget();if(!c)return'';const a=ampel(c,R
   <h3 style="margin-top:14px">Kurse nach Art</h3><p class="small mut" style="margin:2px 0 8px">${c.courses.length} Kurse, ${c.courses.filter(k=>k.f>=k.cap).length} davon voll</p>${CT.map(t=>{const ks=c.courses.filter(k=>k.n.startsWith('Englisch '+t));if(!ks.length)return'';const f=ks.reduce((x,k)=>x+k.f,0),cap=ks.reduce((x,k)=>x+k.cap,0),full=ks.filter(k=>k.f>=k.cap).length;return `<div class="hb" style="margin-top:6px" title="${ks.length} Kurse, ${full} voll"><span>${t} <span class="mut small">(${ks.length})</span></span><div class="tr"><i style="width:${f/cap*100}%;background:${f/cap>.95?'#e8590c':'var(--bl)'}"></i></div><em>${f}/${cap}</em></div>`}).join('')}</div>
   <div class="card"><h3>Aufgaben</h3>${tk.length?tk.map(t=>taskRow(t,false)).join(''):'<p class="mut small">Keine Aufgaben.</p>'}
    <form id="fTaskOne" data-cid="${c.id}" style="margin-top:10px"><label for="tt1">Neue Aufgabe für ${esc(c.lead||'die Leitung')}</label><input id="tt1" required placeholder="z. B. Fotos für Instagram schicken"><div class="row" style="margin-top:8px"><input id="td1" type="date" required value="${ymd(new Date(Date.now()+7*DAY))}" style="flex:1"><button class="btn sm">Aufgabe geben</button></div></form>
-   ${c.demo!==undefined?`<a class="btn lt full" style="margin-top:14px" href="../${c.demo}leitung.html" target="_blank" rel="noopener">Centre-App öffnen (Demo)</a>`:''}</div></div></div></div>`}
+   <div class="row" style="margin-top:14px"><a class="btn gh sm" href="${gUrl(c)}" target="_blank" rel="noopener">${GLOGO} Google-Profil</a>${c.demo!==undefined?`<button class="btn sm" data-enter="${c.id}">In Centre wechseln →</button>`:''}</div></div></div></div></div>`}
 
 function weekSummary(){const pw=C.reduce((x,c)=>x+c.probeW,0),pp=C.reduce((x,c)=>x+c.probeWp,0),aw=C.reduce((x,c)=>x+c.anmW,0),ab=C.reduce((x,c)=>x+c.abmW,0),au=C.reduce((x,c)=>x+c.ausfW,0);
  const best=C.slice().sort((a,b)=>b.anmW-a.anmW)[0],weak=C.slice().sort((a,b)=>pc(a.probeW,a.probeWp)-pc(b.probeW,b.probeWp))[0];
@@ -717,7 +814,7 @@ function vAuslastung(){const L=C.slice().sort((a,b)=>b.util-a.util);
   <div class="kc4"><div><div class="kn">${full.length}</div><div class="kl">Kurse voll</div></div></div>
   <div class="kc4"><div><div class="kn">${C.reduce((x,c)=>x+c.courses.reduce((y,k)=>y+k.cap-k.f,0),0)}</div><div class="kl">freie Plätze</div></div></div>
   <div class="kc4"><div><div class="kn">${low.length}</div><div class="kl">Kurse unter halb voll</div></div></div></div>
- <div class="card">${L.map(c=>`<div class="urow" data-det="${c.id}"><div><b>${esc(c.name)}</b><div class="cl small mut">${c.courses.length} Kurse · ${c.courses.reduce((y,k)=>y+k.cap-k.f,0)} Plätze frei</div></div><div class="ubar"><i class="${c.util>.95?'full':c.util<.6?'low':''}" style="width:${Math.round(c.util*100)}%"></i></div><b>${Math.round(c.util*100)} %</b><span class="pills">${c.util>.95?'<span class="pill red">fast voll</span>':c.util<.6?'<span class="pill gr">viel frei</span>':''}</span></div>`).join('')}</div>
+ <div class="card">${L.map((c,i)=>`<div class="urow" data-det="${c.id}" style="animation-delay:${i*40}ms"><div><b>${esc(c.name)}</b><div class="cl small mut">${c.courses.length} Kurse · ${c.courses.reduce((y,k)=>y+k.cap-k.f,0)} Plätze frei</div></div><div class="ubar"><i class="${c.util>.95?'full':c.util<.6?'low':''}" style="width:${Math.round(c.util*100)}%"></i></div><b>${Math.round(c.util*100)} %</b><span class="pills">${c.util>.95?'<span class="pill red">fast voll</span>':c.util<.6?'<span class="pill gr">viel frei</span>':''}</span></div>`).join('')}</div>
  ${recs.length?`<div class="card" style="margin-top:14px"><h3>Vorschläge</h3>${recs.map(t=>`<div class="li small"><span class="k">💡 ${t}</span></div>`).join('')}</div>`:''}`}
 
 function vRund(){const R=RGget();simReads(R);const L=R.rund.slice().sort((a,b)=>b.ts-a.ts);
@@ -733,17 +830,51 @@ function vRund(){const R=RGget();simReads(R);const L=R.rund.slice().sort((a,b)=>
   <p class="small mut" style="margin:10px 0 0">Kommt sofort in den Apps der gewählten Centres an. Bei den Demo-Centres Norderstedt, Rahlstedt und Wentorf können Sie das live sehen.</p></form>
  <div class="card rlist"><h3>Gesendet</h3>${L.map(rItem).join('')||'<p class="mut">Noch nichts gesendet.</p>'}</div></div>`}
 
-function vKalender(){const now=new Date();ui.cal=ui.cal||new Date(now.getFullYear(),now.getMonth(),1);const R=RGget(),m=ui.cal;
- const first=new Date(m.getFullYear(),m.getMonth(),1),start=new Date(first.getTime()-((first.getDay()+6)%7)*DAY+3*36e5);
- const days=[...Array(42)].map((_,i)=>sod(new Date(start.getTime()+i*DAY)));
- const fer=d=>FERIEN.filter(f=>ui.calLands.includes(f.l)&&d>=parse(f.from)&&d<=parse(f.to));
- return `<div class="calbar"><h1 class="ct">${MOL[m.getMonth()]} ${m.getFullYear()}</h1><button class="btn gh sm" data-cal="-1" aria-label="Vorheriger Monat">‹</button><button class="btn gh sm" data-cal="0">Heute</button><button class="btn gh sm" data-cal="1" aria-label="Nächster Monat">›</button></div>
- <div class="lands">${Object.entries(LANDS).map(([k,v])=>`<label><input type="checkbox" data-cl="${k}" ${ui.calLands.includes(k)?'checked':''}><i style="background:${v.c}"></i>Ferien ${v.n}</label>`).join('')}<label style="cursor:default"><i style="background:var(--bl);border-radius:3px"></i>Regionstermin</label></div>
- <div class="moh" style="background:#fff;border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div>${d}</div>`).join('')}</div>
- <div class="mog2">${days.map(d=>{const ev=R.events.filter(e=>e.date===ymd(d));return `<div class="mc2 ${d.getMonth()!==m.getMonth()?'out':''} ${ymd(d)===ymd(now)?'td':''}"><div class="mn2"><b>${d.getDate()}</b></div>${fer(d).map(f=>`<div class="fb" style="background:${LANDS[f.l].c}" title="Weihnachtsferien ${LANDS[f.l].n}"></div>`).join('')}${ev.map(e=>`<div class="evc" title="${esc(e.title)}">${esc(e.title)}</div>`).join('')}</div>`}).join('')}</div>
- <div class="g2" style="margin-top:14px;align-items:start"><div class="card"><h3>Weihnachtsferien 2026/27</h3><p class="small mut" style="margin:2px 0 10px">Je Bundesland verschieden. Quelle: Ferienkalender der KMK.</p><div class="ferl">${FERIEN.map(f=>`<div><i style="background:${LANDS[f.l].c}"></i><b>${LANDS[f.l].n}</b><span>${fds(parse(f.from))} bis ${fds(parse(f.to))}${parse(f.to).getFullYear()}</span><span class="mut small">· ${C.filter(c=>c.land===f.l).length} Centres</span></div>`).join('')}</div></div>
- <form class="card" id="fEv"><h3>Regionstermin eintragen</h3><label for="et">Titel</label><input id="et" required placeholder="z. B. Regionstreffen"><label for="ed">Datum</label><input id="ed" type="date" required value="${ymd(new Date(Date.now()+14*DAY))}"><button class="btn full" style="margin-top:12px">Eintragen</button>
-  <div style="margin-top:12px">${R.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="li small"><b style="min-width:70px">${fds(parse(e.date))}</b><span class="k">${esc(e.title)}</span><button type="button" class="btn gh sm" data-delev="${e.id}" aria-label="Löschen">×</button></div>`).join('')}</div></form></div>`}
+const ETYPE={treffen:['Regionstermin','#0063e3'],besuch:['Centre-Besuch','#7a5af8'],fortbildung:['Fortbildung','#12a150'],centre:['Termin im Centre','#1fc0fd'],intern:['Nur für mich','#5f6f82'],frist:['Frist einer Aufgabe','#e8590c']};
+const AUDL={intern:'Nur für Sie sichtbar',leitung:'Auch im Kalender der Centre-Leitung',eltern:'Auch bei den Eltern in der App',centre:'Termin aus der Centre-App'};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const mon=d=>addD(sod(d),-((d.getDay()+6)%7));
+const short=c=>c?c.name.replace('Hamburg-',''):'';
+function liveEvents(){const out=[];for(const [cid,k] of Object.entries(LIVEKEY)){let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(e){}(d?.events||[]).forEach(e=>{if(e.date)out.push({id:'lv'+cid+e.id,date:e.date,time:e.time||'10:00',dur:120,type:'centre',cid,title:e.title,note:(e.text?e.text+' · ':'')+'live aus der Centre-App',aud:'centre',live:1})})}return out}
+function allEv(){const R=RGget();return[...R.events,...liveEvents(),...R.tasks.filter(t=>!t.done).map(t=>({id:'t'+t.id,tid:t.id,date:t.due,type:'frist',title:t.title,cid:t.cid,allday:1,aud:'leitung'}))]}
+function calItems(d){const ds=ymd(d),A=allEv().filter(e=>e.date===ds);
+ return{ev:A.filter(e=>!e.allday).map(e=>{const [hh,mm]=e.time.split(':').map(Number);return{...e,start:hh*60+mm,col:ETYPE[e.type][1]}}).sort((a,b)=>a.start-b.start),fr:A.filter(e=>e.allday),fer:FERIEN.filter(f=>ui.calLands.includes(f.l)&&ds>=f.from&&ds<=f.to)}}
+function calPanel(){if(!ui.calSel)return'';const e=allEv().find(x=>x.id===ui.calSel);if(!e)return'';const c=cById(e.cid),t=ETYPE[e.type];
+ return `<div class="card calpanel cp2" style="--c:${t[1]}"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="pill" style="background:color-mix(in srgb,${t[1]} 14%,#fff);color:${t[1]}">${t[0]}</span><h3 style="margin:8px 0 2px">${esc(e.title)}</h3>
+  <div class="mut small">${fd(parse(e.date))}${e.allday?' · ganztägig':' · '+esc(e.time)+' Uhr · '+(e.dur>=60?(e.dur/60).toString().replace('.',',')+' Std.':e.dur+' Min.')}${c?' · '+esc(c.name):''}</div>${e.note?`<p class="small" style="margin:8px 0 0">${esc(e.note)}</p>`:''}
+  <p class="small" style="margin:8px 0 0;font-weight:800;color:var(--mut)">👁 ${e.type==='frist'?'Aufgabe für '+esc(c?.lead||'die Leitung'):AUDL[e.aud]}${e.aud==='leitung'&&e.to?(e.to==='alle'?' (alle Centres)':' ('+e.to.map(id=>short(cById(id))).join(', ')+')'):''}</p></div>
+  <button class="btn gh sm" data-act="calx">Schließen</button></div>
+  <div class="row" style="margin-top:12px">${c?`<button class="btn lt sm" data-det="${c.id}">Centre-Details</button>`:''}${c&&c.demo!==undefined?`<button class="btn sm" data-enter="${c.id}">In Centre wechseln →</button>`:''}${e.type!=='frist'&&!e.live?`<button class="btn gh sm" data-delev="${e.id}">Termin löschen</button>`:''}</div></div>`}
+function vKalender(){const now=new Date(),today=ymd(now);if(!ui.calRef)ui.calRef=now.getDay()===0?addD(sod(now),1):sod(now);const md=ui.calMode||'woche';let title,body;
+ if(md==='woche'){const m=mon(ui.calRef),days=[...Array(7)].map((_,i)=>addD(m,i)),e=days[6];
+  title=days[0].getMonth()===e.getMonth()?`${days[0].getDate()}.–${e.getDate()}. ${MOL[e.getMonth()]} ${e.getFullYear()}`:`${days[0].getDate()}. ${MO[days[0].getMonth()]} – ${e.getDate()}. ${MO[e.getMonth()]} ${e.getFullYear()}`;
+  const H0=8,H1=19,PX=50,nm=now.getHours()*60+now.getMinutes(),di=days.map(calItems);
+  body=`<div class="wkw"><div class="wk"><div class="wkh"><div class="gut"></div>${days.map(d=>`<div class="dh ${ymd(d)===today?'td':''}"><span>${WT[d.getDay()]}</span><b>${d.getDate()}</b></div>`).join('')}</div>
+   <div class="wka"><div class="gut small mut">ganztägig</div>${di.map(x=>`<div class="ad">${x.fer.map(f=>`<span class="fchip" style="--c:${LANDS[f.l].c}" title="Weihnachtsferien ${LANDS[f.l].n}">Ferien ${f.l}</span>`).join('')}${x.fr.map(t=>`<button class="fchip fr" data-cev="${t.id}" title="${esc(t.title)}">⏰ ${esc(short(cById(t.cid)))}</button>`).join('')}</div>`).join('')}</div>
+   <div class="wkb" style="height:${(H1-H0)*PX}px"><div class="gut">${[...Array(H1-H0)].map((_,i)=>`<div class="hl" style="top:${i*PX}px"><span>${String(H0+i).padStart(2,'0')}:00</span></div>`).join('')}</div>
+   ${days.map((d,i)=>`<div class="dc ${ymd(d)===today?'td':''}">${[...Array(H1-H0)].map((_,k)=>`<i style="top:${k*PX}px"></i>`).join('')}${di[i].fer.length?'<div class="ferbg"></div>':''}
+    ${di[i].ev.map((it,j)=>{const top=(it.start-H0*60)/60*PX,h=Math.max(it.dur/60*PX-3,26);if(top<0||top>(H1-H0)*PX)return'';return `<button class="ev2 evr ${ui.calSel===it.id?'sel':''}" style="top:${top}px;height:${h}px;--c:${it.col};animation-delay:${i*50+j*30}ms" data-cev="${it.id}"><b>${esc(it.title)}</b><span>${it.time}${it.cid&&it.type!=='besuch'?' · '+esc(short(cById(it.cid))):''}</span></button>`}).join('')}
+    ${ymd(d)===today&&nm>=H0*60&&nm<=H1*60?`<div class="nowl" style="top:${(nm-H0*60)/60*PX}px"></div>`:''}</div>`).join('')}</div></div></div>`;
+ }else{const f1=new Date(ui.calRef.getFullYear(),ui.calRef.getMonth(),1),st=mon(f1),cells=[...Array(42)].map((_,i)=>addD(st,i));title=`${MOL[f1.getMonth()]} ${f1.getFullYear()}`;
+  body=`<div class="mo"><div class="moh">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div>${x}</div>`).join('')}</div><div class="mog">${cells.map((d,i)=>{const x=calItems(d),all=[...x.fr.map(t=>({...t,col:ETYPE.frist[1],lab:'⏰ '+short(cById(t.cid))})),...x.ev.map(e=>({...e,lab:e.time+' '+e.title}))];
+   return `<div class="mc ${d.getMonth()!==f1.getMonth()?'out':''} ${ymd(d)===today?'td':''}" data-cday="${ymd(d)}" style="animation-delay:${i*8}ms"><div class="mn"><b>${d.getDate()}</b></div>${x.fer.length?`<div class="fbars">${x.fer.map(f=>`<i style="background:${LANDS[f.l].c}" title="Ferien ${LANDS[f.l].n}"></i>`).join('')}</div>`:''}
+    ${all.slice(0,3).map(it=>`<button class="chip2" style="--c:${it.col}" data-cev="${it.id}"><i></i>${esc(it.lab)}</button>`).join('')}${all.length>3?`<span class="more">+${all.length-3} weitere</span>`:''}</div>`}).join('')}</div></div>`}
+ const R=RGget(),wk=mon(ui.calRef),wkEv=allEv().filter(e=>e.date>=ymd(wk)&&e.date<=ymd(addD(wk,6))&&e.type!=='frist');
+ return `<div class="calbar"><div class="row" style="gap:6px"><button class="btn gh sm" data-cn="0">Heute</button><button class="btn gh sm icb" data-cn="-1" aria-label="Zurück">‹</button><button class="btn gh sm icb" data-cn="1" aria-label="Weiter">›</button></div>
+  <h1 class="ct">${title}</h1><div class="seg"><button class="${md==='woche'?'on':''}" data-calm="woche">Woche</button><button class="${md==='monat'?'on':''}" data-calm="monat">Monat</button></div></div>
+ <div class="calleg">${Object.entries(ETYPE).map(([k,v])=>`<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div>
+ <div class="lands">${Object.entries(LANDS).map(([k,v])=>`<label><input type="checkbox" data-cl="${k}" ${ui.calLands.includes(k)?'checked':''}><i style="background:${v.c}"></i>Ferien ${v.n}</label>`).join('')}</div>
+ ${calPanel()}${body}
+ <div class="g2" style="margin-top:14px;align-items:start">
+ <form class="card" id="fEv"><h3>Termin eintragen</h3>
+  <label for="ety">Art</label><select id="ety">${Object.entries(ETYPE).filter(([k])=>k!=='frist').map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+  <label for="et">Titel</label><input id="et" required placeholder="z. B. Besuch Pinneberg">
+  <div class="row" style="gap:10px"><div style="flex:1.4"><label for="ed">Datum</label><input id="ed" type="date" required value="${ymd(addD(sod(now),3))}"></div><div style="flex:1"><label for="eh">Uhrzeit</label><input id="eh" type="time" required value="10:00"></div><div style="flex:1"><label for="eu">Dauer</label><select id="eu"><option value="45">45 Min.</option><option value="60" selected>1 Std.</option><option value="90">1,5 Std.</option><option value="120">2 Std.</option><option value="240">4 Std.</option></select></div></div>
+  <label for="ec">Centre</label><select id="ec"><option value="">Alle Centres / keins</option>${C.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+  <label>Wer sieht den Termin?</label><div class="seg2">${[['intern','Nur ich'],['leitung','+ Centre-Leitung'],['eltern','+ Eltern']].map(([k,l],i)=>`<label><input type="radio" name="eaud" value="${k}" ${i===1?'checked':''}> ${l}</label>`).join('')}</div>
+  <button class="btn full" style="margin-top:14px">Eintragen</button><p class="small mut" style="margin:10px 0 0">Mit „+ Centre-Leitung“ erscheint der Termin auch im Kalender des Centres, mit „+ Eltern“ zusätzlich in der Eltern-App.</p></form>
+ <div class="card"><h3>Diese Woche</h3><p class="small mut" style="margin:2px 0 8px">${fds(wk)} bis ${fds(addD(wk,6))}</p>${wkEv.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>`<button class="agi" data-cev="${e.id}" style="--c:${ETYPE[e.type][1]}"><b>${WT[parse(e.date).getDay()]} ${esc(e.time)}</b><span>${esc(e.title)}</span></button>`).join('')||'<p class="mut small">Keine Termine.</p>'}
+  <h3 style="margin-top:16px">Weihnachtsferien 2026/27</h3><p class="small mut" style="margin:2px 0 8px">Je Bundesland verschieden. Quelle: Ferienkalender der KMK.</p><div class="ferl">${FERIEN.map(f=>`<div><i style="background:${LANDS[f.l].c}"></i><b>${LANDS[f.l].n}</b><span>${fds(parse(f.from))} bis ${fds(parse(f.to))}${parse(f.to).getFullYear()}</span></div>`).join('')}</div></div></div>`}
 
 function taskRow(t,showC=true){const late=!t.done&&parse(t.due)<sod(new Date()),c=cById(t.cid);
  return `<div class="tk ${t.done?'ok':''} ${late?'late':''}" data-nid="${t.id}${t.done?'d':''}"><span class="st2">${t.done?I.check:''}</span><div class="sp"><b>${esc(t.title)}</b><div class="small mut">${showC&&c?esc(c.name)+' · ':''}${t.done?'erledigt '+ago(t.done):'bis '+fd(parse(t.due))}${late?' · <span style="color:var(--red);font-weight:800">überfällig</span>':''}</div></div>${showC?`<button class="btn gh sm" data-deltk="${t.id}" aria-label="Löschen">×</button>`:''}</div>`}
@@ -755,38 +886,54 @@ function vAufgaben(){const R=RGget(),open=R.tasks.filter(t=>!t.done).sort((a,b)=
   <label for="tt">Aufgabe</label><input id="tt" required placeholder="z. B. Bewertungsbitte senden"><label for="td">Bis wann?</label><input id="td" type="date" required value="${ymd(new Date(Date.now()+7*DAY))}">
   <button class="btn full" style="margin-top:14px">Aufgabe geben</button><p class="small mut" style="margin:10px 0 0">Erscheint sofort auf der Übersicht der Centre-Leitung.</p></form></div>`}
 
-function vZugaenge(){return `<h1>Zugänge und Rechte</h1><p class="mut">Jede Ebene sieht nur, was sie braucht. Von unten kommt niemand nach oben.</p>
- <div class="lvl" style="margin-top:14px">
-  <div class="lv top"><div class="lt2">Ebene 1</div><h3>Region Nord</h3><ul><li>alle ${C.length} Centres im Vergleich</li><li>Berichte, Ampel, Auslastung</li><li>Rundschreiben und Aufgaben</li><li>Regionskalender</li><li class="no">Familiendaten nur als Summen</li></ul></div>
-  <div class="lv"><div class="lt2">Ebene 2</div><h3>Centre-Leitung</h3><ul><li>das eigene Centre komplett</li><li>Familien, Chat, Kalender</li><li>Rundschreiben und Aufgaben der Region</li><li class="no">keine anderen Centres</li><li class="no">keine Regionsberichte</li></ul></div>
-  <div class="lv"><div class="lt2">Ebene 3</div><h3>Eltern</h3><ul><li>die eigene Familie</li><li>Termine, Infos, Chat mit dem Centre</li><li>Infos der Region, wenn freigegeben</li><li class="no">keine anderen Familien</li><li class="no">nichts von der Leitung</li></ul></div></div>
+function vZugaenge(){return `<h1>Zugänge und Rechte</h1><p class="mut">Jede Ebene sieht nur, was sie braucht. Von oben kann man hineinschauen, von unten kommt niemand nach oben.</p>
+ <div class="flow">
+  <div class="lv top"><div class="lt2">Ebene 1 · PIN nur für Richard</div><h3>Regionsportal Nord</h3><ul><li>alle ${C.length} Centres im Vergleich, Karte, Berichte</li><li>kann in jedes Centre mit App wechseln</li><li class="no">Familien nur als Summen, keine Namen</li></ul></div>
+  <div class="fa"><div><span>Rundschreiben · Aufgaben · Termine</span><i class="dn2"></i></div><div><i class="up2"></i><span>Kennzahlen · Lesestatus · erledigte Aufgaben · Centre-Termine</span></div></div>
+  <div class="lv mid"><div class="lt2">Ebene 2 · eigene PIN je Centre</div><h3>Centre-Leitung</h3><ul><li>das eigene Centre komplett: Familien, Chat, Kalender</li><li>sieht Rundschreiben, Aufgaben und Termine der Region</li><li class="no">keine anderen Centres, kein Regionsportal</li></ul></div>
+  <div class="fa"><div><span>Infos · Termine · Antworten im Chat</span><i class="dn2"></i></div><div><i class="up2"></i><span>Abmeldungen · Chat · Probestunden</span></div></div>
+  <div class="lv"><div class="lt2">Ebene 3 · Anmeldung per E-Mail</div><h3>Eltern-App</h3><ul><li>nur die eigene Familie</li><li>Infos vom Centre und von Helen Doron Nord, wenn freigegeben</li><li class="no">keine anderen Familien, nichts von Leitung oder Region</li></ul></div></div>
  <div class="card" style="margin-top:14px"><h3>Centre-Zugänge</h3><div class="twrap"><table class="tbl"><thead><tr><th>Centre</th><th>Bundesland</th><th>Leitung</th><th>Status</th><th></th></tr></thead><tbody>
- ${C.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${LANDS[c.land].n}</td><td>${esc(c.lead||'–')}</td><td>${c.demo!==undefined?'<span class="pill ok">App aktiv</span>':'<span class="pill gr">noch nicht eingerichtet</span>'}</td><td>${c.demo!==undefined?`<a class="small" style="font-weight:800" href="../${c.demo}leitung.html" target="_blank" rel="noopener">öffnen →</a>`:''}</td></tr>`).join('')}</tbody></table></div></div>`}
+ ${C.map((c,i)=>`<tr style="animation-delay:${i*25}ms"><td><b>${esc(c.name)}</b></td><td>${LANDS[c.land].n}</td><td>${esc(c.lead||'–')}</td><td>${c.demo!==undefined?'<span class="pill ok">App aktiv</span>':'<span class="pill gr">noch nicht eingerichtet</span>'}</td><td>${c.demo!==undefined?`<button class="btn lt sm" data-enter="${c.id}">Hineinschauen →</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <p class="small mut" style="margin:10px 0 0">Demo-PINs: Regionsportal 1985, Centre-Leitungen 2027. Im echten Betrieb bekommt jede Person einen eigenen Zugang.</p></div>`}
 
 function vLogin(){return `<div class="login"><form class="card" id="fL"><img src="../logo.png" alt="Helen Doron English"><h1 style="font-size:24px">Regionsportal Nord</h1><p class="mut">Für die Regionalleitung</p>
- <label for="pin" style="text-align:left">PIN</label><input id="pin" inputmode="numeric" autocomplete="off" placeholder="••••"><div id="pinErr" class="small" style="color:var(--red);min-height:20px;margin-top:6px"></div><button class="btn full">Anmelden</button><p class="small mut" style="margin:12px 0 0">Demo-PIN: 2027</p></form></div>`}
+ <label for="pin" style="text-align:left">PIN</label><input id="pin" inputmode="numeric" autocomplete="off" placeholder="••••"><div id="pinErr" class="small" style="color:var(--red);min-height:20px;margin-top:6px"></div><button class="btn full">Anmelden</button><p class="small mut" style="margin:12px 0 0">Demo-PIN: 1985</p></form></div>`}
 
 /* ---------- Router ---------- */
-let lastKey='';
+let lastKey='',seenInit=false,lastDet=null;const seen=new Set();
+function countUp(root){root.querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,dec=+(el.dataset.dec||0),t0=performance.now(),D=1100;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),v=to*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(dec).replace('.',','):nf(Math.round(v));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 function render(){const root=$('#root'),s=sess.get(),h=location.hash.replace('#/','')||'uebersicht';
  if(!s.ok){root.innerHTML=vLogin();return}
  const V={uebersicht:vUebersicht,centres:vCentres,berichte:vBerichte,auslastung:vAuslastung,rundschreiben:vRund,kalender:vKalender,aufgaben:vAufgaben,zugaenge:vZugaenge}[h]||vUebersicht;
  root.innerHTML=shell(V===vUebersicht?'uebersicht':h,V());
- if(h!==lastKey){lastKey=h;root.classList.remove('enter');void root.offsetWidth;root.classList.add('enter');setTimeout(()=>root.classList.remove('enter'),900)}}
+ const fresh=h!==lastKey;
+ if(fresh){lastKey=h;root.classList.remove('enter');void root.offsetWidth;root.classList.add('enter');clearTimeout(render.t);render.t=setTimeout(()=>root.classList.remove('enter'),1600);countUp(root)}
+ const md=root.querySelector('.modal');if(md&&lastDet!==ui.detail)md.classList.add('anim');lastDet=ui.detail;
+ root.querySelectorAll('[data-nid]').forEach(el=>{const id=el.dataset.nid;if(seenInit&&!fresh&&!seen.has(id))el.classList.add('new');seen.add(id)});seenInit=true;
+ initMap()}
 function rer(){const ae=document.activeElement;if(ae&&['INPUT','TEXTAREA','SELECT'].includes(ae.tagName))return;render()}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-det],[data-close],[data-land],[data-sort],[data-rep],[data-cal],[data-delev],[data-deltk]');if(!t)return;const ds=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-mz],[data-act],[data-det],[data-close],[data-land],[data-sort],[data-rep],[data-cn],[data-calm],[data-cev],[data-cday],[data-enter],[data-delev],[data-deltk]');if(!t)return;const ds=t.dataset;
+ if(t.closest('.leaflet-container')&&!t.closest('.leaflet-popup'))return;
  if(ds.close!==undefined){if(e.target===t||t.tagName==='BUTTON'){ui.detail=null;render()}return}
  if(ds.det){ui.detail=ds.det;render();return}
  if(ds.land){ui.land=ds.land;render();return}
  if(ds.sort!==undefined){if(!ds.sort)return;if(ui.sort===ds.sort)ui.dir*=-1;else{ui.sort=ds.sort;ui.dir=ds.sort==='name'||ds.sort==='amp'?1:-1}render();return}
  if(ds.rep){ui.rep=ds.rep;render();return}
- if(ds.cal!==undefined){const n=+ds.cal,now=new Date();ui.cal=n===0?new Date(now.getFullYear(),now.getMonth(),1):new Date(ui.cal.getFullYear(),ui.cal.getMonth()+n,1);render();return}
- if(ds.delev){const R=RGget();R.events=R.events.filter(x=>x.id!==ds.delev);RGset(R);render();return}
+ if(ds.mz){if(MAP){if(ds.mz==='hh')MAP.flyToBounds(C.filter(c=>c.lat>53.4&&c.lat<53.8&&c.lng>9.5&&c.lng<10.4).map(c=>[c.lat,c.lng]),{padding:[40,40],duration:1.2});else MAP.flyToBounds(MAP._pts,{padding:[28,28],duration:1.2})}document.querySelectorAll('[data-mz]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(ds.enter){enterCentre(ds.enter);return}
+ if(ds.cev){ui.calSel=ui.calSel===ds.cev?null:ds.cev;render();if(ui.calSel)$('.cp2')?.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(ds.cday){ui.calRef=parse(ds.cday);ui.calMode='woche';ui.calSel=null;lastKey='';render();return}
+ if(ds.calm){ui.calMode=ds.calm;lastKey='';render();return}
+ if(ds.cn!==undefined){const n=+ds.cn,now=new Date();if(n===0)ui.calRef=now.getDay()===0?addD(sod(now),1):sod(now);else ui.calRef=(ui.calMode||'woche')==='woche'?addD(ui.calRef,7*n):new Date(ui.calRef.getFullYear(),ui.calRef.getMonth()+n,1);lastKey='';render();return}
+ if(ds.delev){const R=RGget();R.events=R.events.filter(x=>x.id!==ds.delev);RGset(R);ui.calSel=null;render();toast('Gelöscht','Der Termin ist aus allen Kalendern entfernt.');return}
  if(ds.deltk){const R=RGget();R.tasks=R.tasks.filter(x=>x.id!==ds.deltk);RGset(R);render();return}
  const a=ds.act;
  if(a==='logout'){sess.set({});render()}
  else if(a==='print'){window.print()}
+ else if(a==='calx'){ui.calSel=null;render()}
  else if(a==='reset'){RGset(regSeed());ui.detail=null;render();toast('Demo zurückgesetzt','Rundschreiben, Aufgaben und Termine sind wieder wie am Anfang.')}
 });
 document.addEventListener('change',e=>{const t=e.target;
@@ -803,11 +950,13 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,v
   const now=Date.now(),m={id:uid(),ts:now,to,aud,title:v('rt'),text:v('rx'),read:{}};
   if(aud==='leitung')m.sched=(to==='alle'?C.map(c=>c.id):to).filter(cid=>!LIVEKEY[cid]).map(cid=>[cid,now+(20+Math.random()*600)*1000]);
   R.rund.push(m);RGset(R);render();toast('Gesendet',aud==='eltern'?'Erscheint jetzt in der Eltern-App der gewählten Centres.':'Die Leitungen sehen es auf ihrer Übersicht.');return}
- if(id==='fEv'){R.events.push({id:uid(),date:v('ed'),title:v('et')});RGset(R);render();toast('Eingetragen','Der Termin steht im Regionskalender.');return}
+ if(id==='fEv'){const aud=document.querySelector('[name=eaud]:checked').value,cid=v('ec')||null,ev={id:uid(),date:v('ed'),time:v('eh'),dur:+v('eu'),type:v('ety'),cid,title:v('et'),aud,to:aud==='intern'?[]:cid?[cid]:'alle'};
+  R.events.push(ev);RGset(R);ui.calRef=parse(ev.date);ui.calSel=ev.id;lastKey='';render();toast('Eingetragen',aud==='intern'?'Nur in Ihrem Kalender.':aud==='eltern'?'Auch im Centre-Kalender und bei den Eltern.':'Auch im Kalender der Centre-Leitung.');return}
  if(id==='fTask'||id==='fTaskOne'){const one=id==='fTaskOne',cid=one?e.target.dataset.cid:v('tc');R.tasks.push({id:uid(),ts:Date.now(),cid,title:v(one?'tt1':'tt'),due:v(one?'td1':'td'),done:null});RGset(R);render();toast('Aufgabe vergeben',`${cById(cid).name} sieht sie sofort.`);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.detail){ui.detail=null;render()}});
-window.addEventListener('hashchange',()=>{ui.detail=null;render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{ui.detail=null;ui.calSel=null;render();window.scrollTo(0,0)});
+window.addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('leaving');render()}});
 window.addEventListener('storage',e=>{if(e.key===RKEY||Object.values(LIVEKEY).includes(e.key)){const R=RG();const before=render.done||{};rer();
   if(e.key===RKEY&&e.oldValue&&e.newValue){try{const o=JSON.parse(e.oldValue),n=JSON.parse(e.newValue);n.tasks.forEach(t=>{const ot=o.tasks.find(x=>x.id===t.id);if(t.done&&ot&&!ot.done)toast('Aufgabe erledigt',`${cById(t.cid)?.name||''}: ${t.title}`)})}catch(err){}}}});
 setInterval(()=>{const R=RG();if(R&&R.rund.some(m=>(m.sched||[]).some(([cid,ts])=>ts<=Date.now()&&!(m.read||{})[cid]))){simReads(R);rer()}},15000);

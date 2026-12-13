@@ -377,6 +377,7 @@ label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
 .reg h3{margin-bottom:6px}.rgt{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rgt:last-child{border-bottom:0}
 .rgc{width:28px;height:28px;border-radius:9px;border:2px solid var(--cy3);background:#fff;display:grid;place-items:center;flex:none;color:#fff;padding:0;transition:background .2s}.rgc svg{width:16px;height:16px}.rgc:hover{border-color:var(--bl)}
 .rgt.dn .rgc{background:var(--ok);border-color:var(--ok)}.rgt.dn b{text-decoration:line-through;color:var(--mut)}
+.viareg{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#efe9ff,#fff);border:1.5px solid #c9b8ff;border-radius:16px;padding:10px 14px;margin-bottom:16px;font-size:14px;animation:fadeIn .4s both}
 </style>
 </head>
 <body>
@@ -416,30 +417,45 @@ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'};
 
 /*REGSEED-START*/
-const RKEY='hd-nord-region-v1';
+const RKEY='hd-nord-region-v2';
+const RG_HH=['rahlstedt','bergstedt','blankenese','duvenstedt','eimsbuettel','lokstedt'],RG_SH=['ahrensburg','elmshorn','norderstedt','pinneberg','wentorf'];
+function regBase(){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);return new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7))}
+function rd(o){const b=regBase();return ymd(new Date(b.getFullYear(),b.getMonth(),b.getDate()+o))}
 function regSeed(){const now=Date.now(),H=36e5,DD=864e5;
- return {ver:1,mail:true,
+ return {ver:2,mail:true,
  rund:[
   {id:'r1',ts:now-DD-3*H,to:'alle',aud:'leitung',title:'Neue Liedkarten für Englisch Kids',text:'Liebe Centre-Leitungen, die neuen Liedkarten für Englisch Kids sind da. Bitte melden Sie bis Freitag, wie viele Sets Sie brauchen. Viele Grüße, Richard',read:{rahlstedt:now-DD,bergstedt:now-DD+2*H,blankenese:now-20*H,eimsbuettel:now-22*H,lokstedt:now-18*H,ahrensburg:now-DD+H,pinneberg:now-12*H,tostedt:now-10*H,verden:now-9*H,bremen:now-8*H}},
-  {id:'r2',ts:now-4*DD,to:['ahrensburg','elmshorn','norderstedt','pinneberg','wentorf'],aud:'leitung',title:'Weihnachtsferien Schleswig-Holstein',text:'Kurze Erinnerung: In Schleswig-Holstein sind vom 21.12. bis 06.01. Ferien. Tragen Sie die Ferien bitte im Kalender Ihrer App ein, dann sehen die Eltern sie automatisch.',read:{ahrensburg:now-4*DD+H,elmshorn:now-3*DD,pinneberg:now-4*DD+3*H,wentorf:now-4*DD+2*H}},
+  {id:'r2',ts:now-4*DD,to:RG_SH,aud:'leitung',title:'Weihnachtsferien Schleswig-Holstein',text:'Kurze Erinnerung: In Schleswig-Holstein sind vom 21.12. bis 06.01. Ferien. Tragen Sie die Ferien bitte im Kalender Ihrer App ein, dann sehen die Eltern sie automatisch.',read:{ahrensburg:now-4*DD+H,elmshorn:now-3*DD,pinneberg:now-4*DD+3*H,wentorf:now-4*DD+2*H}},
   {id:'r3',ts:now-6*DD,to:'alle',aud:'eltern',title:'Schöne Feiertage',text:'Helen Doron English Nord wünscht allen Familien eine schöne Adventszeit! Danke, dass Ihre Kinder bei uns Englisch lernen.',read:{}}],
  tasks:[
-  {id:'t1',ts:now-3*DD,cid:'norderstedt',title:'Fotos vom Weihnachtsfest für Instagram schicken',due:'2026-12-18',done:null},
-  {id:'t2',ts:now-5*DD,cid:'rahlstedt',title:'Zeugnisse für Januar vorbereiten',due:'2027-01-15',done:null},
-  {id:'t3',ts:now-2*DD,cid:'wentorf',title:'Foto vom Eingang für das Google-Profil hochladen',due:'2026-12-20',done:null},
-  {id:'t4',ts:now-8*DD,cid:'eimsbuettel',title:'Neuen Kurs Englisch Kids planen (Warteliste)',due:'2026-12-16',done:now-DD},
-  {id:'t5',ts:now-6*DD,cid:'grimmen',title:'Probestunden-Aktion für Januar vorbereiten',due:'2026-12-11',done:null},
-  {id:'t6',ts:now-9*DD,cid:'verden',title:'Bewertungsbitte nach den Zeugnissen senden',due:'2026-12-10',done:null},
-  {id:'t7',ts:now-7*DD,cid:'blankenese',title:'Ferien im App-Kalender eintragen',due:'2026-12-15',done:now-2*DD}],
+  {id:'t1',ts:now-3*DD,cid:'norderstedt',title:'Fotos vom Weihnachtsfest für Instagram schicken',due:rd(4),done:null},
+  {id:'t2',ts:now-5*DD,cid:'rahlstedt',title:'Zeugnisse für Januar vorbereiten',due:rd(32),done:null},
+  {id:'t3',ts:now-2*DD,cid:'wentorf',title:'Foto vom Eingang für das Google-Profil hochladen',due:rd(3),done:null},
+  {id:'t4',ts:now-8*DD,cid:'eimsbuettel',title:'Neuen Kurs Englisch Kids planen (Warteliste)',due:rd(1),done:now-DD},
+  {id:'t5',ts:now-6*DD,cid:'grimmen',title:'Probestunden-Aktion für Januar vorbereiten',due:rd(-4),done:null},
+  {id:'t6',ts:now-9*DD,cid:'verden',title:'Bewertungsbitte nach den Zeugnissen senden',due:rd(-5),done:null},
+  {id:'t7',ts:now-7*DD,cid:'blankenese',title:'Ferien im App-Kalender eintragen',due:rd(2),done:now-2*DD}],
  events:[
-  {id:'e1',date:'2027-01-13',title:'Regionstreffen Centre-Leitungen (online)'},
-  {id:'e2',date:'2027-01-23',title:'Fortbildung neue Lehrkräfte, Hamburg'},
-  {id:'e3',date:'2027-03-06',title:'Tag der offenen Tür in allen Centres'}]}}
+  {id:'e1',date:rd(-5),time:'10:00',dur:90,type:'besuch',cid:'norderstedt',title:'Besuch Norderstedt',note:'Rundgang und Kursplanung 2027',aud:'leitung',to:['norderstedt']},
+  {id:'e2',date:rd(-3),time:'09:30',dur:60,type:'treffen',title:'Telefonrunde Leitungen Schleswig-Holstein',note:'Themen: Ferien, Probestunden im Januar',aud:'leitung',to:RG_SH},
+  {id:'e3',date:rd(0),time:'08:30',dur:60,type:'treffen',title:'Telefonrunde Leitungen Hamburg',note:'Themen: Ferien, Liedkarten, Januar-Aktion',aud:'leitung',to:RG_HH},
+  {id:'e4',date:rd(0),time:'12:30',dur:90,type:'besuch',cid:'rahlstedt',title:'Besuch Hamburg-Rahlstedt',note:'Jahresplanung 2027 mit Heidi',aud:'leitung',to:['rahlstedt']},
+  {id:'e5',date:rd(1),time:'10:00',dur:120,type:'besuch',cid:'eimsbuettel',title:'Besuch Hamburg-Eimsbüttel',note:'Neuer Kurs Englisch Kids wegen Warteliste',aud:'leitung',to:['eimsbuettel']},
+  {id:'e6',date:rd(1),time:'16:00',dur:45,type:'intern',title:'Telefonat mit der Zentrale',note:'Quartalszahlen Nord',aud:'intern',to:[]},
+  {id:'e7',date:rd(2),time:'10:00',dur:90,type:'fortbildung',title:'Online-Schulung: Eltern-App für Leitungen',note:'Für alle Centre-Leitungen. Den Link gibt es per Rundschreiben.',aud:'leitung',to:'alle'},
+  {id:'e8',date:rd(3),time:'11:00',dur:90,type:'besuch',cid:'wentorf',title:'Besuch Wentorf',note:'Google-Profil und Fotos mit Amie',aud:'leitung',to:['wentorf']},
+  {id:'e9',date:rd(3),time:'15:30',dur:120,type:'centre',cid:'blankenese',title:'Weihnachtsfeier Blankenese',note:'Termin des Centres',aud:'intern',to:[]},
+  {id:'e10',date:rd(4),time:'08:30',dur:60,type:'intern',title:'Wochenbericht durchgehen',aud:'intern',to:[]},
+  {id:'e11',date:rd(5),time:'10:00',dur:180,type:'centre',cid:'ahrensburg',title:'Probestunden-Samstag Ahrensburg',note:'Termin des Centres',aud:'intern',to:[]},
+  {id:'e12',date:rd(30),time:'10:00',dur:120,type:'treffen',title:'Regionstreffen Centre-Leitungen (online)',aud:'leitung',to:'alle'},
+  {id:'e13',date:rd(37),time:'11:00',dur:120,type:'besuch',cid:'grimmen',title:'Besuch Grimmen',aud:'leitung',to:['grimmen']},
+  {id:'e14',date:rd(40),time:'10:00',dur:360,type:'fortbildung',title:'Fortbildung neue Lehrkräfte, Hamburg',aud:'leitung',to:'alle'},
+  {id:'e15',date:rd(82),time:'10:00',dur:300,type:'treffen',title:'Tag der offenen Tür in allen Centres',note:'Kommen Sie vorbei und bringen Sie Freunde mit!',aud:'eltern',to:'alle'}]}}
 function RG(){try{return JSON.parse(localStorage.getItem(RKEY))}catch(e){return null}}
 function RGset(r){try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}}
-function RGget(){let r=RG();if(!r||!r.ver){r=regSeed();RGset(r)}return r}
+function RGget(){let r=RG();if(!r||r.ver!==2){r=regSeed();RGset(r)}return r}
 /*REGSEED-END*/
-const CSLUG='wentorf';
+const CSLUG='wentorf',RURL='../region/';
 const toMe=m=>m.to==='alle'||(Array.isArray(m.to)&&m.to.includes(CSLUG));
 function regBlock(){const r=RGget();
  const ms=r.rund.filter(m=>m.aud==='leitung'&&toMe(m)).sort((a,b)=>b.ts-a.ts).slice(0,3);
@@ -571,11 +587,11 @@ function pStart(f){
 function pTermine(f){
  const kid=f.kids[0],c=course(kid.c);
  const today=ymd(new Date());
- const ev=D.events.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ const ev=[...D.events.filter(e=>e.date>=today),...RGget().events.filter(e=>e.aud==='eltern'&&toMe(e)&&e.date>=today).map(e=>({...e,reg:1}))].sort((a,b)=>a.date.localeCompare(b.date));
  return `<div class="sec" style="margin-top:4px">${esc(kid.n)}s nächste Stunden</div>`+
   nextDates(c,3).map((d,i)=>`<div class="card ev"><div class="d">${d.getDate()}<small>${MO[d.getMonth()]}</small></div><div class="k"><h3>${esc(c.name)}</h3><div class="mut small">${WT[d.getDay()]} ${c.time} · ${esc(c.room)} · ${esc(c.teacher)}</div>${isCan(c.id,ymd(d))?'<span class="pill red" style="margin-top:4px">Fällt aus</span>':absOf(f.id,kid.n,ymd(d))?'<span class="pill ye" style="margin-top:4px">Abgemeldet</span>':''}</div><button class="btn lt sm" data-ics="l${i}">+ Kalender</button></div>`).join('')+
   `<div class="sec">Termine im Centre</div>`+
-  (ev.map(e=>{const d=parse(e.date);return `<div class="card ev"><div class="d">${d.getDate()}<small>${MO[d.getMonth()]}</small></div><div class="k"><h3>${esc(e.title)}</h3><div class="mut small">${WT[d.getDay()]} ${esc(e.time)} · ${esc(e.text)}</div></div><button class="btn lt sm" data-ics="e${esc(e.id)}">+ Kalender</button></div>`}).join('')||'<div class="card empty">Keine Termine</div>')+
+  (ev.map(e=>{const d=parse(e.date);return `<div class="card ev"><div class="d">${d.getDate()}<small>${MO[d.getMonth()]}</small></div><div class="k"><h3>${esc(e.title)}</h3><div class="mut small">${WT[d.getDay()]} ${esc(e.time)} · ${e.reg?'Helen Doron Nord'+(e.note?' · '+esc(e.note):''):esc(e.text)}</div></div>${e.reg?'':`<button class="btn lt sm" data-ics="e${esc(e.id)}">+ Kalender</button>`}</div>`}).join('')||'<div class="card empty">Keine Termine</div>')+
   `<div class="card" style="margin-top:12px"><h3>Ferien</h3>${[...D.ferien].filter(x=>x.to>=today).sort((a,b)=>a.from.localeCompare(b.from)).map(x=>`<div class="li"><span class="k"><b>${esc(x.title)}</b><span class="mut small">${ferTxt(x)} · keine Stunden</span></span></div>`).join('')||'<p class="mut small" style="margin:4px 0 0">Keine Ferien eingetragen</p>'}</div>`;
 }
 const first=p=>(p||'').split(' ')[0];
@@ -689,7 +705,7 @@ function adminShell(tab,body){
  return `<div class="adm"><nav class="side"><img src="logo.png" alt="Helen Doron English"><div class="who">${esc(D.centre.name)}</div>
  ${T.map(([k,l,i])=>`<a href="#/leitung/${k}" class="${k===tab?'on':''}">${i}<span>${l}</span>${k==='nachrichten'&&n?`<span class="badge">${n}</span>`:''}</a>`).join('')}
  <div class="foot"><button class="btn gh sm" data-act="reset">Demo zurücksetzen</button><button class="btn gh sm" data-act="logout">Abmelden</button></div></nav>
- <div><div class="mtop"><img src="logo.png" alt=""><b class="small">${esc(D.centre.name)}</b></div><main class="amain">${body}</main></div></div>`;
+ <div><div class="mtop"><img src="logo.png" alt=""><b class="small">${esc(D.centre.name)}</b></div><main class="amain">${sess.get().via==='region'?`<div class="viareg"><span>👁 <b>Regionsansicht:</b> Sie sehen ${esc(D.centre.name)} als Regionalleitung.</span><a class="btn sm" href="${RURL}">← Zurück zum Regionsportal</a></div>`:''}${body}</main></div></div>`;
 }
 const WTL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 function ring(v,max,col,size=64,sw=8){const R=(size-sw)/2,C=2*Math.PI*R,f=max?Math.min(v/max,1):0;
@@ -785,9 +801,12 @@ function dayItems(d){const ds=ymd(d),fer=D.ferien.find(x=>ds>=x.from&&ds<=x.to);
  const L=fer?[]:D.courses.filter(c=>c.day===d.getDay()).map(c=>{const [hh,mm]=c.time.split(':').map(Number);const kids=D.families.flatMap(f=>f.kids.filter(k=>k.c===c.id).map(k=>absOf(f.id,k.n,ds)));
   return{t:'c',key:'c|'+c.id+'|'+ds,start:hh*60+mm,dur:45,title:c.name,sub:c.room+' · '+c.teacher,col:CCOL[c.id]||'#0063e3',can:!!isCan(c.id,ds),ab:kids.filter(Boolean).length,tr:D.trials.filter(t=>t.course===c.id&&t.date===ds&&t.status!=='abgesagt').length}});
  const E=D.events.filter(e=>e.date===ds).map(e=>{const [hh,mm]=(e.time||'10:00').split(':').map(Number);return{t:'e',key:'e|'+e.id,start:hh*60+mm,dur:120,title:e.title,sub:e.text||'',col:'#f5b301'}});
- return{fer,items:[...L,...E].sort((a,b)=>a.start-b.start)}}
+ const RE=RGget().events.filter(e=>e.date===ds&&(e.aud==='leitung'||e.aud==='eltern')&&toMe(e)).map(e=>{const [hh,mm]=e.time.split(':').map(Number);return{t:'r',key:'r|'+e.id,start:hh*60+mm,dur:e.dur||60,title:e.title,sub:'Helen Doron Nord',col:'#0b3b5a'}});
+ return{fer,items:[...L,...E,...RE].sort((a,b)=>a.start-b.start)}}
 function calPanel(){if(!calSel)return'';const p=calSel.split('|');
  if(p[0]==='c'){const c=course(p[1]);return `<div class="calpanel"><div class="row" style="justify-content:space-between;align-items:center"><b>${fd(parse(p[2]))}</b><button class="btn gh sm" data-act="calx">Schließen</button></div>${lessonCard(c,p[2])}</div>`}
+ if(p[0]==='r'){const e=RGget().events.find(x=>x.id===p[1]);if(!e)return'';
+  return `<div class="calpanel"><div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="pill" style="background:#e3edf5;color:#0b3b5a">Von Helen Doron Nord</span><h3 style="margin:8px 0 2px">${esc(e.title)}</h3><div class="mut small">${fd(parse(e.date))} · ${esc(e.time)} Uhr</div>${e.note?`<p class="small" style="margin:8px 0 0">${esc(e.note)}</p>`:''}</div><button class="btn gh sm" data-act="calx">Schließen</button></div><p class="small mut" style="margin:10px 0 0">${e.aud==='eltern'?'Steht auch im Kalender der Familien.':'Nur für die Centre-Leitung sichtbar.'}</p></div></div>`}
  const e=D.events.find(x=>x.id===p[1]);if(!e)return'';
  return `<div class="calpanel"><div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="pill ye">Termin</span><h3 style="margin:8px 0 2px">${esc(e.title)}</h3><div class="mut small">${fd(parse(e.date))} · ${esc(e.time)} Uhr${e.text?' · '+esc(e.text):''}</div></div><button class="btn gh sm" data-act="calx">Schließen</button></div><p class="small mut" style="margin:10px 0 0">Steht auch im Kalender der Familien.</p></div></div>`}
 function aKalender(){
@@ -818,7 +837,7 @@ function aKalender(){
  }
  return `<div class="calbar"><div class="row" style="gap:6px"><button class="btn gh sm" data-act="caln:0">Heute</button><button class="btn gh sm icb" data-act="caln:-1" aria-label="Zurück">‹</button><button class="btn gh sm icb" data-act="caln:1" aria-label="Weiter">›</button></div>
   <h1 class="ct">${title}</h1><div class="seg"><button class="${calMode==='woche'?'on':''}" data-act="calm:woche">Woche</button><button class="${calMode==='monat'?'on':''}" data-act="calm:monat">Monat</button></div></div>
-  <div class="calleg">${D.courses.map(c=>`<span><i style="background:${CCOL[c.id]}"></i>${esc(c.name)}</span>`).join('')}<span><i style="background:#f5b301"></i>Termine</span><span><i class="fl2"></i>Ferien</span></div>
+  <div class="calleg">${D.courses.map(c=>`<span><i style="background:${CCOL[c.id]}"></i>${esc(c.name)}</span>`).join('')}<span><i style="background:#f5b301"></i>Termine</span><span><i style="background:#0b3b5a"></i>Helen Doron Nord</span><span><i class="fl2"></i>Ferien</span></div>
   ${calPanel()}${body}`;
 }
 let aChat=null;
@@ -957,7 +976,7 @@ document.addEventListener('click',e=>{
   const a=ds.act;
  if(a==='demo'){demoOpen=!demoOpen;render()}
  else if(a==='reset'){D=seed();demoOpen=false;save();bk={course:'kids',slot:0,done:null};render();toast('Demo zurückgesetzt','Alle Beispieldaten sind wieder wie am Anfang.')}
- else if(a==='logout'){sess.set({});go('#/');render()}
+ else if(a==='logout'){const vr=sess.get().via==='region';sess.set({});if(vr){location.href=RURL;return}go('#/');render()}
  else if(a==='invite'){sheet=inviteSheet(f);render()}
  else if(a==='gr'){f.reviewed=f.reviewed||Date.now();save()}
  else if(a==='card'){makeCard(f).then(u=>{sheet=cardSheet(f,u);render()})}

@@ -1,4 +1,4 @@
-const CACHE = 'lc-demo-v17';
+const CACHE = 'lc-demo-v18';
 const FILES = ['./', './index.html', './logo.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
