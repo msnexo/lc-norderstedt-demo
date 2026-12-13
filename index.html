@@ -723,7 +723,7 @@ function aUebersicht(){
   ...D.chat.filter(m=>m.from==='eltern'&&!m.text.startsWith('Abmeldung')).map(m=>({ts:m.ts,k:'chat',t:`Chat · ${esc(fam(m.fam)?.name||'')}`,s:esc(m.text)})),
   ...D.msgs.map(m=>({ts:m.ts,k:'info',t:m.type==='review'?'Bewertungsbitte gesendet':'Info gesendet',s:esc(m.type==='review'?'an alle Familien':m.text)}))].sort((a,b)=>b.ts-a.ts).slice(0,6);
  const conv=tm.length?Math.round(anm/tm.length*100):0;
- return `<section class="dhero"><div class="dh1"><div class="small dd">${WTL[now.getDay()]}, ${now.getDate()}. ${MOL[now.getMonth()]}</div><h1>Guten Tag, Kathrin 👋</h1>
+ return `<section class="dhero"><div class="dh1"><div class="small dd">${WTL[now.getDay()]}, ${now.getDate()}. ${MOL[now.getMonth()]}</div><h1>Guten Tag, ${esc(D.centre.lead.split(' ')[0])} 👋</h1>
    <p>Diese Woche: <b>${wLes} Stunden</b>${wAb?` · <b>${wAb} ${wAb===1?'Abmeldung':'Abmeldungen'}</b>`:''}${upTr?` · <b>${upTr} ${upTr===1?'Probestunde':'Probestunden'}</b>`:''}</p></div>
   ${nl?`<a class="dnext ${nlCan?'off':''}" href="#/leitung/kalender"><div class="small" style="font-weight:800;opacity:.75">Nächste Stunde</div><b class="dnt">${nl.c.time}</b><div class="dnc"><i style="background:${CCOL[nl.c.id]}"></i>${esc(nl.c.name)}</div><div class="small" style="opacity:.8">${fd(nl.d)} · ${esc(nl.c.room)} · ${esc(nl.c.teacher)}</div>
    <span class="pill ${nlCan?'red':nlA?'ye':'ok'}" style="margin-top:10px">${nlCan?'Fällt aus':nlA?`${nlKids.length-nlA} von ${nlKids.length} da`:`alle ${nlKids.length} da`}</span></a>`:''}</section>
@@ -779,7 +779,7 @@ function aWoche(){
  }
  return h;
 }
-const CCOL={minis:'#1fc0fd',kids:'#0063e3',schul:'#7a5af8',maths:'#12a150',teens:'#e8590c'};
+const CCOL={minis:'#1fc0fd',kids:'#0063e3',schul:'#7a5af8',maths:'#12a150',vor:'#12a150',teens:'#e8590c',babys:'#e64980'};
 const MOL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 let calMode='woche',calRef=null,calSel=null;
 const sod=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
